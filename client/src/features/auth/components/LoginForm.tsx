@@ -17,13 +17,14 @@ import { zodResolver } from "@hookform/resolvers/zod";
 
 import { loginSchema } from "../validation/loginSchema";
 import type { LoginSchema } from "../validation/loginSchema";
+import authService from "@/features/auth/api/auth.service";
+import useAuth from "@/features/auth/context/useAuth";
+import { useNavigate } from "react-router-dom";
 
 const LoginForm = () => {
   const {
     register,
     handleSubmit,
-    watch,
-    setValue,
     reset,
     formState: { errors, isSubmitting },
   } = useForm<LoginSchema>({
@@ -33,16 +34,20 @@ const LoginForm = () => {
       password: "",
     },
   });
+  const navigate = useNavigate();
+
+  const { login } = useAuth();
+  const { user, isAuthenticated } = useAuth();
 
   const onSubmit = async (data: LoginSchema) => {
-    console.log("Submitting...", data);
-
-    // Testing
-    await new Promise((resolve) => setTimeout(resolve, 2000));
-
-    console.log("Login successful!");
-
-    reset();
+    try {
+      const response = await authService.login(data);
+      login(response);
+      navigate("/dashboard");
+      reset();
+    } catch (error) {
+      console.error(error);
+    }
   };
 
   return (
@@ -134,6 +139,11 @@ const LoginForm = () => {
             Sign Up
           </Link>
         </Stack>
+        <Typography variant="body2">
+          Authenticated: {isAuthenticated ? "Yes" : "No"}
+        </Typography>
+
+        <Typography variant="body2">User: {user?.name ?? "Guest"}</Typography>
       </Stack>
     </Paper>
   );
