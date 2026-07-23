@@ -1,4 +1,4 @@
-import AppCard from "@/components/common/AppCard";
+import AppCard from "@/components/ui/AppCard";
 import {
   Chip,
   Table,

@@ -1,7 +1,7 @@
 import { Avatar, Card, CardContent, Stack, Typography } from "@mui/material";
 
 import type { StatCardProps } from "../types/dashboard.types";
-import AppCard from "@/components/common/AppCard";
+import AppCard from "@/components/ui/AppCard";
 
 
 const StatCard = ({

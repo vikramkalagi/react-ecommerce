@@ -1,4 +1,4 @@
-import AppCard from "@/components/common/AppCard";
+import AppCard from "@/components/ui/AppCard";
 import { Typography } from "@mui/material";
 import { PieChart } from "@mui/x-charts/PieChart";
 
