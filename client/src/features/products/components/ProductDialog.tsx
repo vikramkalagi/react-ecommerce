@@ -68,6 +68,7 @@ export default function ProductDialog({
 
   const handleFormSubmit = (data: ProductSchema) => {
     onSubmit(data);
+    onClose();
   };
 
   return (

@@ -17,7 +17,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 
 import { loginSchema } from "../validation/loginSchema";
 import type { LoginSchema } from "../validation/loginSchema";
-import authService from "@/features/auth/api/auth.service";
+import authService from "@/features/auth/services/auth.service";
 import useAuth from "@/features/auth/context/useAuth";
 import { useNavigate } from "react-router-dom";
 

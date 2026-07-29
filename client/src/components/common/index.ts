@@ -1,2 +1,1 @@
-export { default as AppCard } from "./AppCard";
-export { default as PageHeader } from "./PageHeader";
+export { default as PageHeader } from "../ui/PageHeader";

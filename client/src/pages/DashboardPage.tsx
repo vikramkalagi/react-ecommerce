@@ -15,7 +15,7 @@ import {
   StatCard,
   TopProducts,
 } from "@/features/dashboard/components";
-import PageHeader from "@/components/common/PageHeader";
+import PageHeader from "@/components/ui/PageHeader";
 import { Box } from "@mui/material";
 
 const DashboardPage = () => {

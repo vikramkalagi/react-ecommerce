@@ -1,11 +1,9 @@
 import { useState } from "react";
 
-import { authService } from "../api/auth.service";
+import  authService  from "../services/auth.service";
 
 import type {
-  LoginRequest,
-  LoginResponse,
-} from "../types/auth.types";
+  LoginRequest} from "../types/auth.types";
 
 export const useLogin = () => {
     const [loading, setLoading] = useState(false);

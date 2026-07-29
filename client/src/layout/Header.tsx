@@ -1,9 +1,9 @@
 import MenuIcon from "@mui/icons-material/Menu";
-import NotificationsNoneIcon from "@mui/icons-material/NotificationsNone";
+import { useColorMode } from "@/hooks/useColorMode";
+import Tooltip from "@mui/material/Tooltip";
 
 import {
   AppBar,
-  Badge,
   Box,
   IconButton,
   Toolbar,
@@ -12,18 +12,23 @@ import {
 
 import SearchBar from "../components/common/SearchBar";
 import UserMenu from "../components/common/UserMenu";
+import { DarkModeOutlined, LightModeOutlined } from "@mui/icons-material";
+import NotificationMenu from "@/components/common/NotificatonMenu";
 
 interface HeaderProps {
   onMenuClick: () => void;
 }
 
 const Header = ({ onMenuClick }: HeaderProps) => {
+  const { mode, toggleColorMode } = useColorMode();
+
   return (
     <AppBar
-      position="fixed"
-      color="inherit"
-      elevation={1}
+      elevation={0}
       sx={{
+        bgcolor: "background.paper",
+        borderBottom: 1,
+        borderColor: "divider",
         zIndex: (theme) => theme.zIndex.drawer + 1,
       }}
     >
@@ -48,14 +53,26 @@ const Header = ({ onMenuClick }: HeaderProps) => {
 
         <SearchBar />
 
-        <Box sx={{ flexGrow: 1 }} />
+        <Box flexGrow={1} />
 
-        <IconButton>
-          <Badge badgeContent={3} color="error">
-            <NotificationsNoneIcon />
-          </Badge>
-        </IconButton>
-
+       <NotificationMenu />
+        <Tooltip
+          title={
+            mode === "light" ? "Switch to Dark Mode" : "Switch to Light Mode"
+          }
+        >
+          <IconButton
+            onClick={toggleColorMode}
+            sx={{
+              transition: "transform .2s",
+              "&:hover": {
+                transform: "rotate(180deg)",
+              },
+            }}
+          >
+            {mode === "light" ? <DarkModeOutlined /> : <LightModeOutlined />}
+          </IconButton>
+        </Tooltip>
         <UserMenu />
       </Toolbar>
     </AppBar>

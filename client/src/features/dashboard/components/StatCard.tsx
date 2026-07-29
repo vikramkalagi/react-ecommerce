@@ -1,4 +1,4 @@
-import { Avatar, Card, CardContent, Stack, Typography } from "@mui/material";
+import { Avatar, CardContent, Stack, Typography } from "@mui/material";
 
 import type { StatCardProps } from "../types/dashboard.types";
 import AppCard from "@/components/ui/AppCard";
@@ -16,7 +16,6 @@ const StatCard = ({
       elevation={0}
       sx={{
         height: "100%",
-        borderRadius: 3,
         border: 1,
         borderColor: "divider",
         transition: (theme) =>
@@ -26,7 +25,7 @@ const StatCard = ({
 
         "&:hover": {
           transform: "translateY(-4px)",
-          boxShadow: 6,
+          boxShadow: 3,
         },
       }}
     >
@@ -54,7 +53,7 @@ const StatCard = ({
           </Avatar>
         </Stack>
 
-        <Typography variant="h3" fontWeight={700} gutterBottom>
+        <Typography variant="h4" fontWeight={700} gutterBottom>
           {value}
         </Typography>
 
