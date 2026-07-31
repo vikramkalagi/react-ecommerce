@@ -1,39 +1,34 @@
-import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
-import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
+import DeleteIcon from "@mui/icons-material/Delete";
+import EditIcon from "@mui/icons-material/Edit";
+
 import { IconButton, Stack, Tooltip } from "@mui/material";
 
 interface Props {
-  onEdit: () => void;
+  onStatus: () => void;
   onDelete: () => void;
 }
 
 export default function OrderActions({
-  onEdit,
+  onStatus,
   onDelete,
 }: Props) {
   return (
-    <Stack
-      direction="row"
-      spacing={1}
-      justifyContent="center"
-    >
-      <Tooltip title="Edit">
+    <Stack direction="row" spacing={1}>
+      <Tooltip title="Update Status">
         <IconButton
           color="primary"
-          size="small"
-          onClick={onEdit}
+          onClick={onStatus}
         >
-          <EditOutlinedIcon fontSize="small" />
+          <EditIcon />
         </IconButton>
       </Tooltip>
 
       <Tooltip title="Delete">
         <IconButton
           color="error"
-          size="small"
           onClick={onDelete}
         >
-          <DeleteOutlineOutlinedIcon fontSize="small" />
+          <DeleteIcon />
         </IconButton>
       </Tooltip>
     </Stack>

@@ -43,7 +43,6 @@ export default function ProductDialog({
     resolver: zodResolver(productSchema),
     defaultValues: {
       name: "",
-      category: "",
       sku: "",
       price: 0,
       stock: 0,
@@ -57,7 +56,6 @@ export default function ProductDialog({
     } else {
       reset({
         name: "",
-        category: "",
         sku: "",
         price: 0,
         stock: 0,
@@ -68,7 +66,7 @@ export default function ProductDialog({
 
   const handleFormSubmit = (data: ProductSchema) => {
     onSubmit(data);
-    onClose();
+    //onClose();
   };
 
   return (
@@ -87,16 +85,6 @@ export default function ProductDialog({
                 {...register("name")}
                 error={!!errors.name}
                 helperText={errors.name?.message}
-              />
-            </Grid>
-
-            <Grid size={6}>
-              <TextField
-                fullWidth
-                label="Category"
-                {...register("category")}
-                error={!!errors.category}
-                helperText={errors.category?.message}
               />
             </Grid>
 

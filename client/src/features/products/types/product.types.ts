@@ -1,9 +1,8 @@
 export type ProductStatus = "ACTIVE" | "INACTIVE";
 
 export interface Product {
-  id: number;
+  id: string;
   name: string;
-  category: string;
   sku: string;
   price: number;
   stock: number;
@@ -13,7 +12,6 @@ export interface Product {
 
 export interface ProductFormData {
   name: string;
-  category: string;
   sku: string;
   price: number;
   stock: number;

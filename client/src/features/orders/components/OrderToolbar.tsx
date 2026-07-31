@@ -1,6 +1,8 @@
 import AddIcon from "@mui/icons-material/Add";
 import SearchIcon from "@mui/icons-material/Search";
+
 import {
+  Box,
   Button,
   InputAdornment,
   MenuItem,
@@ -8,22 +10,17 @@ import {
   TextField,
 } from "@mui/material";
 
+import type { OrderStatus } from "../types/order.types";
+
 interface Props {
   search: string;
-  status: string;
+  status: OrderStatus | "";
+
   onSearchChange: (value: string) => void;
-  onStatusChange: (value: string) => void;
+  onStatusChange: (value: OrderStatus | "") => void;
+
   onAdd: () => void;
 }
-
-const statuses = [
-  "All",
-  "Pending",
-  "Processing",
-  "Shipped",
-  "Delivered",
-  "Cancelled",
-];
 
 export default function OrderToolbar({
   search,
@@ -35,22 +32,19 @@ export default function OrderToolbar({
   return (
     <Stack
       direction={{ xs: "column", md: "row" }}
-      spacing={2}
       justifyContent="space-between"
-      alignItems={{ xs: "stretch", md: "center" }}
-      mb={3}
+      spacing={2}
+      mb={2}
     >
       <Stack
-        direction={{ xs: "column", sm: "row" }}
+        direction={{ xs: "column", md: "row" }}
         spacing={2}
-        flex={1}
       >
         <TextField
-          placeholder="Search orders..."
+          size="small"
+          placeholder="Search Order..."
           value={search}
           onChange={(e) => onSearchChange(e.target.value)}
-          size="small"
-          sx={{ minWidth: 260 }}
           InputProps={{
             startAdornment: (
               <InputAdornment position="start">
@@ -64,28 +58,34 @@ export default function OrderToolbar({
           select
           size="small"
           value={status}
-          label="Status"
+          onChange={(e) =>
+            onStatusChange(e.target.value as OrderStatus | "")
+          }
           sx={{ minWidth: 180 }}
-          onChange={(e) => onStatusChange(e.target.value)}
         >
-          {statuses.map((item) => (
-            <MenuItem
-              key={item}
-              value={item}
-            >
-              {item}
-            </MenuItem>
-          ))}
+          <MenuItem value="">All Status</MenuItem>
+
+          <MenuItem value="PENDING">Pending</MenuItem>
+
+          <MenuItem value="CONFIRMED">Confirmed</MenuItem>
+
+          <MenuItem value="SHIPPED">Shipped</MenuItem>
+
+          <MenuItem value="DELIVERED">Delivered</MenuItem>
+
+          <MenuItem value="CANCELLED">Cancelled</MenuItem>
         </TextField>
       </Stack>
 
-      <Button
-        variant="contained"
-        startIcon={<AddIcon />}
-        onClick={onAdd}
-      >
-        Add Order
-      </Button>
+      <Box>
+        <Button
+          variant="contained"
+          startIcon={<AddIcon />}
+          onClick={onAdd}
+        >
+          Add Order
+        </Button>
+      </Box>
     </Stack>
   );
 }

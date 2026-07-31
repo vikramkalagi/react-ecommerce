@@ -1,4 +1,4 @@
-import { type GridColDef } from "@mui/x-data-grid";
+import { type GridColDef, type GridSortModel } from "@mui/x-data-grid";
 
 import ProductActions from "./ProductActions";
 
@@ -9,21 +9,41 @@ import { formatCurrency, formatDate } from "@/utils/format";
 
 interface Props {
   products: Product[];
+
+  total: number;
+  page: number;
+  pageSize: number;
+
+  sortBy?: string;
+  sortOrder?: "asc" | "desc";
+
+  onPageChange: (page: number) => void;
+  onPageSizeChange: (pageSize: number) => void;
+
+  onSortChange: (sortBy: string, sortOrder: "asc" | "desc") => void;
+
   onEdit: (product: Product) => void;
   onDelete: (product: Product) => void;
 }
 
-export default function ProductTable({ products, onEdit, onDelete }: Props) {
+export default function ProductTable({
+  total,
+  page,
+  pageSize,
+  products,
+  onPageChange,
+  onPageSizeChange,
+  onEdit,
+  onDelete,
+  sortBy,
+  sortOrder,
+  onSortChange,
+}: Props) {
   const columns: GridColDef<Product>[] = [
     {
       field: "name",
       headerName: "Product",
       flex: 1.5,
-    },
-    {
-      field: "category",
-      headerName: "Category",
-      flex: 1,
     },
     {
       field: "sku",
@@ -51,6 +71,7 @@ export default function ProductTable({ products, onEdit, onDelete }: Props) {
       field: "status",
       headerName: "Status",
       flex: 1,
+      sortable: false,
       renderCell: (params) => <ProductStatusChip status={params.row.status} />,
     },
     {
@@ -71,14 +92,38 @@ export default function ProductTable({ products, onEdit, onDelete }: Props) {
     <DataTable
       rows={products}
       columns={columns}
-      pageSizeOptions={[5, 10, 20]}
-      initialState={{
-        pagination: {
-          paginationModel: {
-            pageSize: 5,
-          },
-        },
+      rowCount={total}
+      paginationMode="server"
+      sortingMode="server"
+      paginationModel={{
+        page: page - 1,
+        pageSize,
       }}
+      sortModel={
+        sortBy
+          ? [
+              {
+                field: sortBy,
+                sort: sortOrder,
+              },
+            ]
+          : []
+      }
+      onSortModelChange={(model: GridSortModel) => {
+        if (!model.length) return;
+
+        onSortChange(model[0].field, model[0].sort ?? "asc");
+      }}
+      onPaginationModelChange={(model) => {
+        if (model.page !== page - 1) {
+          onPageChange(model.page + 1);
+        }
+
+        if (model.pageSize !== pageSize) {
+          onPageSizeChange(model.pageSize);
+        }
+      }}
+      pageSizeOptions={[5, 10, 20]}
       disableRowSelectionOnClick
     />
   );

@@ -1,21 +1,8 @@
-import { customerService } from "../services/customer.services";
-import type { CustomerSchema } from "../validation/customer.schema";
+import { customerService } from "./customer.service";
 
-export const getCustomers = () =>
-  customerService.getCustomers();
-
-export const createCustomer = (
-  data: CustomerSchema
-) => customerService.createCustomer(data);
-
-export const updateCustomer = ({
-  id,
-  data,
-}: {
-  id: string;
-  data: CustomerSchema;
-}) => customerService.updateCustomer(id, data);
-
-export const deleteCustomer = (
-  id: string
-) => customerService.deleteCustomer(id);
+export const customerApi = {
+  getCustomers: customerService.getCustomers,
+  createCustomer: customerService.createCustomer,
+  updateCustomer: customerService.updateCustomer,
+  deleteCustomer: customerService.deleteCustomer,
+};

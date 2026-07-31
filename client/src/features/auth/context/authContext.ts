@@ -1,14 +1,15 @@
 import { createContext } from "react";
-import type { LoginResponse } from "../types/auth.types";
 
+import type { AuthUser, LoginResponse } from "../types/auth.types";
+//This will create shared container
 export interface AuthContextType {
-  user: LoginResponse["user"] | null;
+  user: AuthUser | null;
   jwtToken: string | null;
+  loading: boolean;
   isAuthenticated: boolean;
 
-  login: (data: LoginResponse) => void;
+  login: (data: LoginResponse) => Promise<void>;
   logout: () => void;
 }
 
-export const AuthContext =
-  createContext<AuthContextType | null>(null);
+export const AuthContext = createContext<AuthContextType | null>(null);

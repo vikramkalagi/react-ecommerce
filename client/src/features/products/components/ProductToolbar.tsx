@@ -10,38 +10,34 @@ import {
   TextField,
 } from "@mui/material";
 
+import type { ProductStatus } from "../types/product.types";
+
 interface Props {
   search: string;
-  category: string;
+  status: ProductStatus | "";
 
   onSearchChange: (value: string) => void;
-  onCategoryChange: (value: string) => void;
+  onStatusChange: (value: ProductStatus | "") => void;
 
   onAdd: () => void;
 }
 
 export default function ProductToolbar({
   search,
-  category,
+  status,
   onSearchChange,
-  onCategoryChange,
+  onStatusChange,
   onAdd,
 }: Props) {
   return (
     <Stack
-      direction={{
-        xs: "column",
-        md: "row",
-      }}
+      direction={{ xs: "column", md: "row" }}
       justifyContent="space-between"
       spacing={2}
       mb={2}
     >
       <Stack
-        direction={{
-          xs: "column",
-          md: "row",
-        }}
+        direction={{ xs: "column", md: "row" }}
         spacing={2}
       >
         <TextField
@@ -61,14 +57,15 @@ export default function ProductToolbar({
         <TextField
           select
           size="small"
-          value={category}
-          onChange={(e) => onCategoryChange(e.target.value)}
+          value={status}
+          onChange={(e) =>
+            onStatusChange(e.target.value as ProductStatus | "")
+          }
           sx={{ minWidth: 180 }}
         >
-          <MenuItem value="">All Categories</MenuItem>
-          <MenuItem value="Mobiles">Mobiles</MenuItem>
-          <MenuItem value="Accessories">Accessories</MenuItem>
-          <MenuItem value="Laptops">Laptops</MenuItem>
+          <MenuItem value="">All Status</MenuItem>
+          <MenuItem value="ACTIVE">Active</MenuItem>
+          <MenuItem value="INACTIVE">Inactive</MenuItem>
         </TextField>
       </Stack>
 

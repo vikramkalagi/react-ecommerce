@@ -1,45 +1,38 @@
-import { useMemo, useState } from "react";
-
 import { Box } from "@mui/material";
 
 import AppCard from "@/components/ui/AppCard";
 import PageHeader from "@/components/ui/PageHeader";
 import ConfirmDialog from "@/components/common/ConfirmDialog";
 import { EmptyState } from "@/components/common/DataTable";
+import TableSkeleton from "@/components/common/TableSkeleton";
+
 import { useToast } from "@/hooks/useToast";
 
 import ProductDialog from "@/features/products/components/ProductDialog";
 import ProductTable from "@/features/products/components/ProductTable";
 import ProductToolbar from "@/features/products/components/ProductToolbar";
+
 import { useProductDialog } from "@/features/products/hooks/useProductDialog";
 import { useProducts } from "@/features/products/hooks/useProducts";
 
+import { useState } from "react";
 import type { Product } from "@/features/products/types/product.types";
-import TableSkeleton from "@/components/common/TableSkeleton";
+import { useProductQuery } from "../hooks/useProductQuery";
+import { SortOrder } from "@/shared/enums/sort-order";
 
 export default function ProductsPage() {
   const toast = useToast();
 
-  const { data = [], isLoading, create, update, remove } = useProducts();
-
   const { open, selectedProduct, openCreate, openEdit, closeDialog } =
     useProductDialog();
 
-  const [search, setSearch] = useState("");
-  const [category, setCategory] = useState("");
+  const { query, updateQuery } = useProductQuery();
+
+  const { data, isLoading, create, update, remove } = useProducts(query);
+
+  const products = data?.data ?? [];
+  const meta = data?.meta;
   const [deleteProduct, setDeleteProduct] = useState<Product | null>(null);
-
-  const filteredProducts = useMemo(() => {
-    return data.filter((product) => {
-      const matchesSearch = product.name
-        .toLowerCase()
-        .includes(search.toLowerCase());
-
-      const matchesCategory = !category || product.category === category;
-
-      return matchesSearch && matchesCategory;
-    });
-  }, [data, search, category]);
 
   return (
     <>
@@ -50,29 +43,62 @@ export default function ProductsPage() {
 
       <AppCard>
         <ProductToolbar
-          search={search}
-          category={category}
-          onSearchChange={setSearch}
-          onCategoryChange={setCategory}
+          search={query.search ?? ""}
+          status={query.status ?? ""}
+          onSearchChange={(value) =>
+            updateQuery({
+              search: value,
+              page: 1,
+            })
+          }
+          onStatusChange={(status) =>
+            updateQuery({
+              status: status || undefined,
+              page: 1,
+            })
+          }
           onAdd={openCreate}
         />
 
         <Box sx={{ height: 550 }}>
           {isLoading ? (
             <TableSkeleton rows={8} columns="2fr 1.2fr 1fr 1fr 120px" />
-          ) : filteredProducts.length === 0 ? (
+          ) : products.length === 0 ? (
             <EmptyState message="No products found" />
           ) : (
             <ProductTable
-              products={filteredProducts}
+              products={products}
+              total={meta?.total ?? 0}
+              page={query.page ?? 1}
+              pageSize={query.limit ?? 10}
+              sortBy={query.sortBy}
+              sortOrder={query.sortOrder === SortOrder.ASC ? "asc" : "desc"}
+              onPageChange={(page) =>
+                updateQuery({
+                  page,
+                })
+              }
+              onPageSizeChange={(limit) =>
+                updateQuery({
+                  limit,
+                  page: 1,
+                })
+              }
+              onSortChange={(sortBy, sortOrder) =>
+                updateQuery({
+                  sortBy,
+                  sortOrder:
+                    sortOrder === "asc" ? SortOrder.ASC : SortOrder.DESC,
+                  page: 1,
+                })
+              }
               onEdit={openEdit}
-              onDelete={(product) => setDeleteProduct(product)}
+              onDelete={setDeleteProduct}
             />
           )}
         </Box>
       </AppCard>
 
-      {/* Add / Edit Product */}
       <ProductDialog
         open={open}
         product={selectedProduct}
@@ -109,7 +135,6 @@ export default function ProductsPage() {
         }}
       />
 
-      {/* Delete Product */}
       <ConfirmDialog
         open={!!deleteProduct}
         title="Delete Product"

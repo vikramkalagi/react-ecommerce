@@ -1,25 +1,30 @@
 import type { AxiosInstance } from "axios";
 
+import { getAuth } from "@/features/auth/utils/authStorage";
+
 const setupInterceptors = (apiClient: AxiosInstance) => {
   apiClient.interceptors.request.use(
     (config) => {
-      console.log("Request:", config.method?.toUpperCase(), config.url);
+      const auth = getAuth();
+
+      if (auth?.accessToken) {
+        config.headers.Authorization = `Bearer ${auth.accessToken}`;
+      }
+
       return config;
     },
-    (error) => {
-      return Promise.reject(error);
-    }
+    (error) => Promise.reject(error),
   );
 
   apiClient.interceptors.response.use(
-    (response) => {
-      console.log("Response:", response.status, response.config.url);
-      return response;
-    },
+    (response) => response,
     (error) => {
-      console.error("API Error:", error);
+      if (error.response?.status === 401) {
+        console.warn("Unauthorized request");
+      }
+
       return Promise.reject(error);
-    }
+    },
   );
 };
 

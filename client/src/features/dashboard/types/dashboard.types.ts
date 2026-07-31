@@ -1,9 +1,27 @@
-import type { SvgIconComponent } from "@mui/icons-material";
+export interface DashboardStats {
+  totalProducts: number;
+  totalCustomers: number;
+  totalOrders: number;
+  totalRevenue: number;
+}
 
-export interface StatCardProps {
-  title: string;
-  value: string | number;
-  subtitle?: string;
-  icon: SvgIconComponent;
-  color?: string;
+export interface RecentOrder {
+  id: string;
+  customerName: string;
+  total: number;
+  status: string;
+  createdAt: string;
+}
+
+export interface RecentActivity {
+  id: string;
+  action: string;
+  entity: string;
+  createdAt: string;
+}
+
+export interface DashboardResponse {
+  stats: DashboardStats;
+  recentOrders: RecentOrder[];
+  recentActivities: RecentActivity[];
 }

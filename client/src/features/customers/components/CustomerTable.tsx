@@ -1,137 +1,99 @@
-import { Avatar, Stack, Typography } from "@mui/material";
-import type { GridColDef } from "@mui/x-data-grid";
+import { type GridColDef, type GridSortModel } from "@mui/x-data-grid";
+
+import { Chip } from "@mui/material";
 
 import { DataTable } from "@/components/common/DataTable";
-import { formatCurrency, formatDate } from "@/utils/format";
+import { formatDate } from "@/utils/format";
 
-import CustomerActions from "./CustomerActions";
-import CustomerStatusChip from "./CustomerStatusChip";
+import ProductActions from "@/features/products/components/ProductActions";
 
 import type { Customer } from "../types/customer.types";
 
 interface Props {
   customers: Customer[];
-  loading?: boolean;
+
+  total: number;
+  page: number;
+  pageSize: number;
+
+  sortBy?: string;
+  sortOrder?: "asc" | "desc";
+
+  onPageChange: (page: number) => void;
+  onPageSizeChange: (pageSize: number) => void;
+
+  onSortChange: (
+    sortBy: string,
+    sortOrder: "asc" | "desc"
+  ) => void;
+
   onEdit: (customer: Customer) => void;
   onDelete: (customer: Customer) => void;
 }
 
 export default function CustomerTable({
   customers,
-  loading = false,
+  total,
+  page,
+  pageSize,
+  sortBy,
+  sortOrder,
+  onPageChange,
+  onPageSizeChange,
+  onSortChange,
   onEdit,
   onDelete,
 }: Props) {
   const columns: GridColDef<Customer>[] = [
     {
-      field: "name",
-      headerName: "Customer",
-      flex: 1.8,
-      minWidth: 220,
-      renderCell: ({ row }) => {
-        const initials = row.name
-          .split(" ")
-          .map((word) => word[0])
-          .join("")
-          .substring(0, 2)
-          .toUpperCase();
-
-        return (
-          <Stack
-            direction="row"
-            spacing={2}
-            alignItems="center"
-            sx={{ height: "100%" }}
-          >
-            <Avatar sx={{ width: 36, height: 36 }}>
-              {initials}
-            </Avatar>
-
-            <Typography
-              variant="body2"
-              fontWeight={500}
-            >
-              {row.name}
-            </Typography>
-          </Stack>
-        );
-      },
+      field: "firstName",
+      headerName: "First Name",
+      flex: 1,
     },
-
+    {
+      field: "lastName",
+      headerName: "Last Name",
+      flex: 1,
+    },
     {
       field: "email",
       headerName: "Email",
-      flex: 2,
-      minWidth: 220,
+      flex: 1.5,
     },
-
     {
       field: "phone",
       headerName: "Phone",
-      flex: 1.3,
-      minWidth: 150,
-    },
-
-    {
-      field: "city",
-      headerName: "City",
-      flex: 1.2,
-      minWidth: 120,
-    },
-
-    {
-      field: "orders",
-      headerName: "Orders",
-      type: "number",
-      flex: 0.8,
-      minWidth: 100,
-      align: "center",
-      headerAlign: "center",
-    },
-
-    {
-      field: "totalSpent",
-      headerName: "Total Spent",
-      flex: 1.2,
-      minWidth: 150,
-      valueFormatter: (value) =>
-        formatCurrency(Number(value)),
-    },
-
-    {
-      field: "status",
-      headerName: "Status",
       flex: 1,
-      minWidth: 120,
-      sortable: false,
-      renderCell: ({ row }) => (
-        <CustomerStatusChip
-          status={row.status}
-        />
-      ),
     },
-
     {
       field: "createdAt",
-      headerName: "Joined",
+      headerName: "Created",
       flex: 1,
-      minWidth: 120,
       valueFormatter: (value) =>
         formatDate(String(value)),
     },
-
+    {
+      field: "isActive",
+      headerName: "Status",
+      sortable: false,
+      flex: 1,
+      renderCell: (params) => (
+        <Chip
+          label={params.row.isActive ? "ACTIVE" : "INACTIVE"}
+          color={params.row.isActive ? "success" : "default"}
+          size="small"
+        />
+      ),
+    },
     {
       field: "actions",
       headerName: "Actions",
       sortable: false,
-      filterable: false,
-      align: "center",
-      headerAlign: "center",
-      minWidth: 120,
-      renderCell: ({ row }) => (
-        <CustomerActions
-          onEdit={() => onEdit(row)}
-          onDelete={() => onDelete(row)}
+      flex: 1,
+      renderCell: (params) => (
+        <ProductActions
+          onEdit={() => onEdit(params.row)}
+          onDelete={() => onDelete(params.row)}
         />
       ),
     },
@@ -141,17 +103,38 @@ export default function CustomerTable({
     <DataTable
       rows={customers}
       columns={columns}
-      loading={loading}
-      getRowId={(row) => row.id}
-      pageSizeOptions={[5, 10, 20]}
-      initialState={{
-        pagination: {
-          paginationModel: {
-            page: 0,
-            pageSize: 10,
-          },
-        },
+      rowCount={total}
+      paginationMode="server"
+      sortingMode="server"
+      paginationModel={{
+        page: page - 1,
+        pageSize,
       }}
+      sortModel={
+        sortBy
+          ? [
+              {
+                field: sortBy,
+                sort: sortOrder,
+              },
+            ]
+          : []
+      }
+      onSortModelChange={(model: GridSortModel) => {
+        if (!model.length) return;
+
+        onSortChange(model[0].field, model[0].sort ?? "asc");
+      }}
+      onPaginationModelChange={(model) => {
+        if (model.page !== page - 1) {
+          onPageChange(model.page + 1);
+        }
+
+        if (model.pageSize !== pageSize) {
+          onPageSizeChange(model.pageSize);
+        }
+      }}
+      pageSizeOptions={[5, 10, 20]}
       disableRowSelectionOnClick
     />
   );

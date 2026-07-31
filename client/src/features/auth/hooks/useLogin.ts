@@ -1,33 +1,44 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useSnackbar } from "notistack";
 
-import  authService  from "../services/auth.service";
+import { authApi } from "@/api";
+import useAuth from "../context/useAuth";
+import type { LoginRequest } from "../types/auth.types";
 
-import type {
-  LoginRequest} from "../types/auth.types";
+export function useLogin() {
+  const [loading, setLoading] = useState(false);
 
-export const useLogin = () => {
-    const [loading, setLoading] = useState(false);
-    const [error, setError] = useState<string | null>(null);
+  const navigate = useNavigate();
+  const { enqueueSnackbar } = useSnackbar();
+  const { login } = useAuth();
 
-    const login = async (data: LoginRequest) => {
-        try {
-            setLoading(true);
-            setError(null);
+  const handleLogin = async (values: LoginRequest) => {
+    try {
+      setLoading(true);
 
-            const response = await authService.login(data);
+      const response = await authApi.login(values);
 
-            return response;
-        } catch (err) {
-            setError("Login failed.");
-            throw err;
-        } finally {
-            setLoading(false);
-        }
-    };
+      await login(response);
 
-    return {
-        login,
-        loading,
-        error,
-    };
-};
+      enqueueSnackbar("Login successful", {
+        variant: "success",
+      });
+
+      navigate("/");
+    } catch (error) {
+      console.error(error);
+
+      enqueueSnackbar("Invalid email or password", {
+        variant: "error",
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return {
+    loading,
+    handleLogin,
+  };
+}

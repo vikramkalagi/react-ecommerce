@@ -1,46 +1,27 @@
-// export const API_ENDPOINTS = {
-//   AUTH: {
-//     LOGIN: "/auth/login",
-//     REGISTER: "/auth/register",
-//     LOGOUT: "/auth/logout",
-//     REFRESH_TOKEN: "/auth/refresh-token",
-//     PROFILE: "/auth/profile",
-//   },
 
-//   PRODUCTS: {
-//     LIST: "/products",
-//     DETAILS: (id: string) => `/products/${id}`,
-//     CREATE: "/products",
-//     UPDATE: (id: string) => `/products/${id}`,
-//     DELETE: (id: string) => `/products/${id}`,
-//   },
-
-//   CATEGORIES: {
-//     LIST: "/categories",
-//   },
-
-//   CART: {
-//     GET: "/cart",
-//     ADD_ITEM: "/cart/items",
-//     UPDATE_ITEM: (id: string) => `/cart/items/${id}`,
-//     REMOVE_ITEM: (id: string) => `/cart/items/${id}`,
-//   },
-
-//   ORDERS: {
-//     LIST: "/orders",
-//     DETAILS: (id: string) => `/orders/${id}`,
-//     CREATE: "/orders",
-//   },
-// } as const;
 
 export const ENDPOINTS = {
-  AUTH: "/auth",
+  AUTH: {
+    LOGIN: "/auth/login",
+    ME: "/auth/me",
+  },
 
-  PRODUCTS: "/products",
+  PRODUCTS: {
+    BASE: "/products",
+    BY_ID: (id: string) => `/products/${id}`,
+  },
 
-  ORDERS: "/orders",
+  CUSTOMERS: {
+    BASE: "/customers",
+    BY_ID: (id: string) => `/customers/${id}`,
+  },
 
-  CUSTOMERS: "/customers",
+  ORDERS: {
+    BASE: "/orders",
+    BY_ID: (id: string) => `/orders/${id}`,
+  },
 
-  DASHBOARD: "/dashboard",
+  DASHBOARD: {
+    BASE: "/dashboard",
+  },
 } as const;

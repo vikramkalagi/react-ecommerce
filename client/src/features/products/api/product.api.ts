@@ -1,4 +1,4 @@
-import { productService } from "../services/product.service";
+import { productService } from "./product.service";
 
 export const productApi = {
   getProducts: productService.getProducts,

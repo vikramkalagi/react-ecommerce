@@ -1,4 +1,7 @@
 import { useEffect } from "react";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
+
 import {
   Button,
   Dialog,
@@ -9,32 +12,23 @@ import {
   MenuItem,
   TextField,
 } from "@mui/material";
-import { Controller, useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
 
+import type { Customer } from "../types/customer.types";
 import {
   customerSchema,
   type CustomerSchema,
-} from "../validation/customer.schema";
-import type { Customer } from "../types/customer.types";
+} from "../validations/customer.schema";
 
 interface Props {
   open: boolean;
-  customer?: Customer | null;
+  customer: Customer | null;
+
   onClose: () => void;
+
   onSubmit: (data: CustomerSchema) => void;
+
   loading?: boolean;
 }
-
-const defaultValues: CustomerSchema = {
-  name: "",
-  email: "",
-  phone: "",
-  city: "",
-  orders: 0,
-  totalSpent: 0,
-  status: "Active",
-};
 
 export default function CustomerDialog({
   open,
@@ -44,145 +38,121 @@ export default function CustomerDialog({
   loading = false,
 }: Props) {
   const {
-    control,
+    register,
     handleSubmit,
     reset,
+    formState: { errors },
   } = useForm<CustomerSchema>({
     resolver: zodResolver(customerSchema),
-    defaultValues,
+    defaultValues: {
+      firstName: "",
+      lastName: "",
+      email: "",
+      phone: "",
+      address: "",
+      isActive: true,
+    },
   });
 
   useEffect(() => {
     if (customer) {
-      reset({
-        name: customer.name,
-        email: customer.email,
-        phone: customer.phone,
-        city: customer.city,
-        orders: customer.orders,
-        totalSpent: customer.totalSpent,
-        status: customer.status,
-      });
+      reset(customer);
     } else {
-      reset(defaultValues);
+      reset({
+        firstName: "",
+        lastName: "",
+        email: "",
+        phone: "",
+        address: "",
+        isActive: true,
+      });
     }
   }, [customer, reset]);
 
   return (
-    <Dialog
-      open={open}
-      onClose={onClose}
-      fullWidth
-      maxWidth="sm"
-    >
+    <Dialog open={open} onClose={onClose} fullWidth maxWidth="sm">
       <DialogTitle>
-        {customer ? "Edit Customer" : "Add Customer"}
+        {customer ? `Edit ${customer.firstName}` : "Add Customer"}
       </DialogTitle>
 
-      <DialogContent>
-        <Grid container spacing={2} mt={0.5}>
-          {[
-            { name: "name", label: "Name" },
-            { name: "email", label: "Email" },
-            { name: "phone", label: "Phone" },
-            { name: "city", label: "City" },
-          ].map((field) => (
-            <Grid size={{ xs: 12, sm: 6 }} key={field.name}>
-              <Controller
-                name={field.name as keyof CustomerSchema}
-                control={control}
-                render={({ field: input, fieldState }) => (
-                  <TextField
-                    {...input}
-                    fullWidth
-                    label={field.label}
-                    error={!!fieldState.error}
-                    helperText={fieldState.error?.message}
-                  />
-                )}
+      <form onSubmit={handleSubmit(onSubmit)}>
+        <DialogContent>
+          <Grid container spacing={2}>
+            <Grid size={6}>
+              <TextField
+                fullWidth
+                label="First Name"
+                {...register("firstName")}
+                error={!!errors.firstName}
+                helperText={errors.firstName?.message}
               />
             </Grid>
-          ))}
 
-          <Grid size={{ xs: 12, sm: 6 }}>
-            <Controller
-              name="orders"
-              control={control}
-              render={({ field, fieldState }) => (
-                <TextField
-                  {...field}
-                  type="number"
-                  fullWidth
-                  label="Orders"
-                  value={field.value}
-                  onChange={(e) =>
-                    field.onChange(Number(e.target.value))
-                  }
-                  error={!!fieldState.error}
-                  helperText={fieldState.error?.message}
-                />
-              )}
-            />
+            <Grid size={6}>
+              <TextField
+                fullWidth
+                label="Last Name"
+                {...register("lastName")}
+                error={!!errors.lastName}
+                helperText={errors.lastName?.message}
+              />
+            </Grid>
+
+            <Grid size={12}>
+              <TextField
+                fullWidth
+                label="Email"
+                {...register("email")}
+                error={!!errors.email}
+                helperText={errors.email?.message}
+              />
+            </Grid>
+
+            <Grid size={6}>
+              <TextField
+                fullWidth
+                label="Phone"
+                {...register("phone")}
+                error={!!errors.phone}
+                helperText={errors.phone?.message}
+              />
+            </Grid>
+
+            <Grid size={6}>
+              <TextField
+                fullWidth
+                label="Address"
+                {...register("address")}
+                error={!!errors.address}
+                helperText={errors.address?.message}
+              />
+            </Grid>
+
+            <Grid size={12}>
+              <TextField
+                select
+                fullWidth
+                label="Status"
+                defaultValue="true"
+                {...register("isActive", {
+                  setValueAs: (value) => value === "true",
+                })}
+              >
+                <MenuItem value="true">ACTIVE</MenuItem>
+                <MenuItem value="false">INACTIVE</MenuItem>
+              </TextField>
+            </Grid>
           </Grid>
+        </DialogContent>
 
-          <Grid size={{ xs: 12, sm: 6 }}>
-            <Controller
-              name="totalSpent"
-              control={control}
-              render={({ field, fieldState }) => (
-                <TextField
-                  {...field}
-                  type="number"
-                  fullWidth
-                  label="Total Spent"
-                  value={field.value}
-                  onChange={(e) =>
-                    field.onChange(Number(e.target.value))
-                  }
-                  error={!!fieldState.error}
-                  helperText={fieldState.error?.message}
-                />
-              )}
-            />
-          </Grid>
+        <DialogActions>
+          <Button onClick={onClose}>Cancel</Button>
 
-          <Grid size={{ xs: 12 }}>
-            <Controller
-              name="status"
-              control={control}
-              render={({ field }) => (
-                <TextField
-                  {...field}
-                  select
-                  fullWidth
-                  label="Status"
-                >
-                  <MenuItem value="Active">
-                    Active
-                  </MenuItem>
-                  <MenuItem value="Inactive">
-                    Inactive
-                  </MenuItem>
-                </TextField>
-              )}
-            />
-          </Grid>
-        </Grid>
-      </DialogContent>
-
-      <DialogActions>
-        <Button onClick={onClose}>
-          Cancel
-        </Button>
-
-        <Button
-          variant="contained"
-          onClick={handleSubmit(onSubmit)}
-          disabled={loading}
-        >
-          {customer ? "Update" : "Create"}
-        </Button>
-      </DialogActions>
+          <Button type="submit" variant="contained" disabled={loading}>
+            {loading ? "Saving..." : "Save Customer"}
+          </Button>
+        </DialogActions>
+      </form>
     </Dialog>
   );
 }

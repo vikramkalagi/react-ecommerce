@@ -1,26 +1,25 @@
-import api from "./axios";
-import { ENDPOINTS } from "./endpoints";
+export const ENDPOINTS = {
+  AUTH: {
+    LOGIN: "/auth/login",
+    ME: "/auth/me",
+  },
 
-export const productApi = {
+  PRODUCTS: {
+    BASE: "/products",
+    BY_ID: (id: string) => `/products/${id}`,
+  },
 
-    getAll() {
-        return api.get(ENDPOINTS.PRODUCTS);
-    },
+  CUSTOMERS: {
+    BASE: "/customers",
+    BY_ID: (id: string) => `/customers/${id}`,
+  },
 
-    getById(id:number) {
-        return api.get(`${ENDPOINTS.PRODUCTS}/${id}`);
-    },
+  ORDERS: {
+    BASE: "/orders",
+    BY_ID: (id: string) => `/orders/${id}`,
+  },
 
-    create(data : any) {
-        return api.post(ENDPOINTS.PRODUCTS,data);
-    },
-
-    update(id:number,data:any) {
-        return api.put(`${ENDPOINTS.PRODUCTS}/${id}`,data);
-    },
-
-    delete(id: number) {
-        return api.delete(`${ENDPOINTS.PRODUCTS}/${id}`);
-    }
-
-};
+  DASHBOARD: {
+    BASE: "/dashboard",
+  },
+} as const;

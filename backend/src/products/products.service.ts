@@ -25,7 +25,7 @@ export class ProductsService {
   async findAll(query: ProductQueryDto) {
     const { page, limit } = query;
 
-    const skip = (page - 1) * limit;
+    //const skip = (page - 1) * limit;
 
     const where = this.buildWhereClause(query);
     const orderBy = this.buildOrderByClause(query);
@@ -76,6 +76,10 @@ export class ProductsService {
     user: AuthenticatedUser,
   ) {
     const product = await this.findProductOrThrow(id);
+    const updatedProduct = await this.prisma.product.update({
+      where: { id },
+      data: updateProductDto,
+    });
     await this.auditService.log(
       ActivityAction.UPDATE,
       EntityType.PRODUCT,
@@ -83,6 +87,7 @@ export class ProductsService {
       `Updated product '${product.name}'`,
       user.id,
     );
+    return ProductMapper.toResponse(updatedProduct);
   }
 
   async delete(id: string, user: AuthenticatedUser) {

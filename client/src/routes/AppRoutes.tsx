@@ -1,19 +1,19 @@
 import { lazy, Suspense } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 
-import AuthLayout from "../layout/AuthLayout";
+import AuthLayout from "../layouts/AuthLayout";
 import ProtectedRoute from "./ProtectedRoute";
 import PublicRoute from "./PublicRoute";
-import MainLayout from "@/layout/MainLayout";
+import MainLayout from "@/layouts/MainLayout";
 import LoadingScreen from "@/components/common/LoadingScreen";
 
-const LoginPage = lazy(() => import("@/pages/LoginPage"));
-const DashboardPage = lazy(() => import("@/pages/DashboardPage"));
-const ProductsPage = lazy(() => import("@/pages/ProductsPage"));
-const OrdersPage = lazy(() => import("@/pages/OrdersPage"));
-const CustomersPage = lazy(() => import("@/pages/CustomersPage"));
-const SettingsPage = lazy(() => import("@/pages/SettingsPage"));
-const NotFoundPage = lazy(() => import("@/pages/NotFoundPage"));
+const LoginPage = lazy(() => import("@/features/auth/pages/LoginPage"));
+const DashboardPage = lazy(() => import("@/features/dashboard/pages/DashboardPage"));
+const ProductsPage = lazy(() => import("@/features/products/pages/ProductsPage"));
+const OrdersPage = lazy(() => import("@/features/orders/pages/OrdersPage"));
+const CustomersPage = lazy(() => import("@/features/customers/pages/CustomersPage"));
+const SettingsPage = lazy(() => import("@/features/settings/pages/SettingsPage"));
+const NotFoundPage = lazy(() => import("@/app/pages/NotFoundPage"));
 
 const AppRoutes = () => {
   return (

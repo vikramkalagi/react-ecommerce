@@ -1,6 +1,8 @@
 import AddIcon from "@mui/icons-material/Add";
 import SearchIcon from "@mui/icons-material/Search";
+
 import {
+  Box,
   Button,
   InputAdornment,
   MenuItem,
@@ -10,21 +12,17 @@ import {
 
 interface Props {
   search: string;
-  status: string;
+  isActive: boolean | "";
+
   onSearchChange: (value: string) => void;
-  onStatusChange: (value: string) => void;
+  onStatusChange: (value: boolean | "") => void;
+
   onAdd: () => void;
 }
 
-const statuses = [
-  "All",
-  "Active",
-  "Inactive",
-];
-
 export default function CustomerToolbar({
   search,
-  status,
+  isActive,
   onSearchChange,
   onStatusChange,
   onAdd,
@@ -32,24 +30,19 @@ export default function CustomerToolbar({
   return (
     <Stack
       direction={{ xs: "column", md: "row" }}
-      spacing={2}
       justifyContent="space-between"
-      alignItems={{ xs: "stretch", md: "center" }}
-      mb={3}
+      spacing={2}
+      mb={2}
     >
       <Stack
-        direction={{ xs: "column", sm: "row" }}
+        direction={{ xs: "column", md: "row" }}
         spacing={2}
-        flex={1}
       >
         <TextField
-          placeholder="Search customers..."
-          value={search}
           size="small"
-          sx={{ minWidth: 280 }}
-          onChange={(e) =>
-            onSearchChange(e.target.value)
-          }
+          placeholder="Search Customer..."
+          value={search}
+          onChange={(e) => onSearchChange(e.target.value)}
           InputProps={{
             startAdornment: (
               <InputAdornment position="start">
@@ -61,32 +54,34 @@ export default function CustomerToolbar({
 
         <TextField
           select
-          label="Status"
           size="small"
-          value={status}
+          value={String(isActive)}
+          onChange={(e) => {
+            const value = e.target.value;
+
+            onStatusChange(
+              value === ""
+                ? ""
+                : value === "true"
+            );
+          }}
           sx={{ minWidth: 180 }}
-          onChange={(e) =>
-            onStatusChange(e.target.value)
-          }
         >
-          {statuses.map((status) => (
-            <MenuItem
-              key={status}
-              value={status}
-            >
-              {status}
-            </MenuItem>
-          ))}
+          <MenuItem value="">All</MenuItem>
+          <MenuItem value="true">Active</MenuItem>
+          <MenuItem value="false">Inactive</MenuItem>
         </TextField>
       </Stack>
 
-      <Button
-        variant="contained"
-        startIcon={<AddIcon />}
-        onClick={onAdd}
-      >
-        Add Customer
-      </Button>
+      <Box>
+        <Button
+          variant="contained"
+          startIcon={<AddIcon />}
+          onClick={onAdd}
+        >
+          Add Customer
+        </Button>
+      </Box>
     </Stack>
   );
 }

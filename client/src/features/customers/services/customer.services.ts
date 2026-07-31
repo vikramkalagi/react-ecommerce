@@ -1,6 +1,6 @@
 import { customers as mockCustomers } from "../mock/customers";
 import type { Customer } from "../types/customer.types";
-import type { CustomerSchema } from "../validation/customer.schema";
+import type { CustomerSchema } from "../validations/customer.schema";
 
 let customers: Customer[] = [...mockCustomers];
 

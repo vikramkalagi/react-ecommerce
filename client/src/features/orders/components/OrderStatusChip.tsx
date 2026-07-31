@@ -1,28 +1,30 @@
-import { Chip } from "@mui/material";
+import Chip from "@mui/material/Chip";
+
 import type { OrderStatus } from "../types/order.types";
 
 interface Props {
   status: OrderStatus;
 }
 
-const statusColor: Record<
+const colorMap: Record<
   OrderStatus,
-  "warning" | "info" | "primary" | "success" | "error"
+  "warning" | "info" | "success" | "error" | "default"
 > = {
-  Pending: "warning",
-  Processing: "info",
-  Shipped: "primary",
-  Delivered: "success",
-  Cancelled: "error",
+  PENDING: "warning",
+  PROCESSING: "info",
+  SHIPPED: "default",
+  DELIVERED: "success",
+  CANCELLED: "error",
 };
 
-export default function OrderStatusChip({ status }: Props) {
+export default function OrderStatusChip({
+  status,
+}: Props) {
   return (
     <Chip
       label={status}
-      color={statusColor[status]}
+      color={colorMap[status]}
       size="small"
-      variant="filled"
     />
   );
 }

@@ -1,29 +1,18 @@
 import { z } from "zod";
 
+export const orderItemSchema = z.object({
+  productId: z.string().trim().min(1, "Product is required"),
+
+  quantity: z
+    .number()
+    .int("Quantity must be a whole number")
+    .min(1, "Quantity must be at least 1"),
+});
+
 export const orderSchema = z.object({
-  customerName: z
-    .string()
-    .min(3, "Customer name must be at least 3 characters"),
+  customerId: z.string().trim().min(1, "Customer is required"),
 
-  email: z
-    .string()
-    .email("Please enter a valid email address"),
-
-  items: z
-    .number()
-    .min(1, "Items must be at least 1"),
-
-  total: z
-    .number()
-    .min(1, "Total must be greater than 0"),
-
-  status: z.enum([
-    "Pending",
-    "Processing",
-    "Shipped",
-    "Delivered",
-    "Cancelled",
-  ]),
+  items: z.array(orderItemSchema).min(1, "At least one product is required"),
 });
 
 export type OrderSchema = z.infer<typeof orderSchema>;

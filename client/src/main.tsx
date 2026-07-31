@@ -12,19 +12,19 @@ import AppThemeProvider from "./theme/ThemeProviders";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
-    <QueryProvider>
-      <AuthProvider>
-        <AppThemeProvider>
-          <CssBaseline />
-          <BrowserRouter>
+    <BrowserRouter>
+      <QueryProvider>
+        <AuthProvider>
+          <AppThemeProvider>
+            <CssBaseline />
             <AppSnackbarProvider>
               <ErrorBoundary>
                 <App />
               </ErrorBoundary>
             </AppSnackbarProvider>
-          </BrowserRouter>
-        </AppThemeProvider>
-      </AuthProvider>
-    </QueryProvider>
+          </AppThemeProvider>
+        </AuthProvider>
+      </QueryProvider>
+    </BrowserRouter>
   </React.StrictMode>,
 );

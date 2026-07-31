@@ -1,18 +1,16 @@
-import type { OrderSchema } from "../validation/order.schema";
-import { orderService } from "../services/order.service";
+import type { UpdateOrderStatusData } from "../types/order.types";
+import { orderService } from "./order.service";
 
-export const getOrders = () => orderService.getOrders();
+export const orderApi = {
+  getOrders: orderService.getOrders,
 
-export const createOrder = (data: OrderSchema) =>
-  orderService.createOrder(data);
+  createOrder: orderService.createOrder,
 
-export const updateOrder = ({
-  id,
-  data,
-}: {
-  id: string;
-  data: OrderSchema;
-}) => orderService.updateOrder(id, data);
+  updateOrderStatus: (
+    id: string,
+    data: UpdateOrderStatusData
+) =>
+    orderService.updateOrderStatus(id, data),
 
-export const deleteOrder = (id: string) =>
-  orderService.deleteOrder(id);
+  deleteOrder: orderService.deleteOrder,
+};

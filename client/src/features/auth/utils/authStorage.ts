@@ -1,6 +1,6 @@
 import type { LoginResponse } from "../types/auth.types";
 
-const AUTH_STORAGE_KEY = "auth";
+export const AUTH_STORAGE_KEY = "auth";
 
 export const saveAuth = (data: LoginResponse) => {
   localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(data));
