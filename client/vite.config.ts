@@ -19,46 +19,4 @@ export default defineConfig({
       "@": fileURLToPath(new URL("./src", import.meta.url)),
     },
   },
-
-  build: {
-    rollupOptions: {
-      output: {
-        manualChunks(id) {
-          // Let Rollup decide for application code
-          if (!id.includes("node_modules")) {
-            return;
-          }
-
-          // React
-          if (
-            id.includes("node_modules/react/") ||
-            id.includes("node_modules/react-dom/")
-          ) {
-            return "react";
-          }
-
-          // MUI DataGrid
-          if (id.includes("node_modules/@mui/x-data-grid/")) {
-            return "datagrid";
-          }
-
-          // MUI Charts
-          if (id.includes("node_modules/@mui/x-charts/")) {
-            return "charts";
-          }
-
-          // MUI + Emotion
-          if (
-            id.includes("node_modules/@mui/") ||
-            id.includes("node_modules/@emotion/")
-          ) {
-            return "mui";
-          }
-
-          // Everything else
-          return "vendor";
-        },
-      },
-    },
-  },
 });
