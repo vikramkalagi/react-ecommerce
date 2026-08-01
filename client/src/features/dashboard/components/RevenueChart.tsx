@@ -1,27 +1,60 @@
-import AppCard from "@/components/ui/AppCard";
-import { Typography } from "@mui/material";
-import { PieChart } from "@mui/x-charts/PieChart";
+import {
+  Cell,
+  Legend,
+  Pie,
+  PieChart,
+  ResponsiveContainer,
+  Tooltip,
+} from "recharts";
 
-const RevenueChart = () => {
+import { Box, Typography } from "@mui/material";
+
+import AppCard from "@/components/ui/AppCard";
+
+import {
+  revenueDistribution,
+  revenueColors,
+} from "../constants/dashboard.constants";
+
+export default function RevenueChart() {
   return (
-    <AppCard sx={{ height: 380 }}>
-      <Typography variant="h6" fontWeight={600} mb={2}>
-        Revenue Sources
+    <AppCard
+      sx={{
+        height: 400,
+      }}
+    >
+      <Typography variant="h6" mb={3}>
+        Revenue Distribution
       </Typography>
-      <PieChart
-        height={300}
-        series={[
-          {
-            data: [
-              { id: 0, value: 45, label: "Online" },
-              { id: 1, value: 35, label: "Retail" },
-              { id: 2, value: 20, label: "Wholesale" },
-            ],
-          },
-        ]}
-      />
+
+      <Box sx={{ width: "100%", height: 320 }}>
+        <ResponsiveContainer width="100%" height="100%">
+          <PieChart>
+            <Pie
+              data={revenueDistribution}
+              dataKey="value"
+              nameKey="name"
+              cx="50%"
+              cy="50%"
+              innerRadius={50}
+              outerRadius={90}
+              paddingAngle={3}
+              label={({ percent }) => `${(percent! * 100).toFixed(0)}%`}
+            >
+              {revenueDistribution.map((_, index) => (
+                <Cell
+                  key={index}
+                  fill={revenueColors[index % revenueColors.length]}
+                />
+              ))}
+            </Pie>
+
+            <Tooltip />
+
+            <Legend />
+          </PieChart>
+        </ResponsiveContainer>
+      </Box>
     </AppCard>
   );
-};
-
-export default RevenueChart;
+}

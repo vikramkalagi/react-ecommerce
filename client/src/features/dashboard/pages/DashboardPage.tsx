@@ -1,60 +1,86 @@
-import Grid from "@mui/material/Grid";
+import { Box, Grid } from "@mui/material";
 
-import {
-  RecentOrders,
-  RevenueChart,
-  SalesChart,
-  StatCard,
-  TopProducts,
-} from "@/features/dashboard/components";
 import PageHeader from "@/components/ui/PageHeader";
-import { Box } from "@mui/material";
-import { DASHBOARD_STATS } from "../constants/dashboard.constants";
+import TableSkeleton from "@/components/common/TableSkeleton";
 
-const DashboardPage = () => {
+import { useDashboard } from "../hooks/useDashboard";
+
+import SalesChart from "../components/SalesChart";
+import RevenueChart from "../components/RevenueChart";
+import RecentOrders from "../components/RecentOrders";
+import TopProducts from "../components/TopProducts";
+import { StatCards } from "../components";
+import { EmptyState } from "@/components/common/DataTable";
+
+export default function DashboardPage() {
+  const { data, isLoading } = useDashboard();
+
+  if (isLoading) {
+    return (
+      <>
+        <PageHeader
+          title="Dashboard"
+          breadcrumbs={[
+            {
+              label: "Home",
+              href: "/",
+            },
+            {
+              label: "Dashboard",
+            },
+          ]}
+        />
+
+        <TableSkeleton rows={10} columns="1fr 1fr 1fr 1fr" />
+      </>
+    );
+  }
+
+  if (!data) {
+    return <EmptyState message="Unable to load dashboard" />;
+  }
+
   return (
-    <Box
-      sx={{
-        maxWidth: 1800,
-        mx: "auto",
-      }}
-    >
+    <>
       <PageHeader
         title="Dashboard"
-        subtitle="Welcome back! Here's what's happening today."
+        breadcrumbs={[
+          {
+            label: "Home",
+            href: "/",
+          },
+          {
+            label: "Dashboard",
+          },
+        ]}
       />
 
-      <Grid container spacing={3}>
-        {DASHBOARD_STATS.map((card) => (
-          <Grid key={card.id} size={{ xs: 12, md: 6, xl: 3 }}>
-            <StatCard
-              title={card.title}
-              value={card.value}
-              subtitle={card.subtitle}
-              icon={card.icon}
-              color={card.color}
-            />
+      <Box display="flex" flexDirection="column" gap={3}>
+        {/* Summary Cards */}
+        <StatCards summary={data} />
+
+        {/* Charts */}
+        <Grid container spacing={3}>
+          <Grid size={{ xs: 12, lg: 8 }}>
+            <SalesChart />
           </Grid>
-        ))}
 
-        <Grid size={{ xs: 12, lg: 8 }}>
-          <SalesChart />
+          <Grid size={{ xs: 12, lg: 4 }}>
+            <RevenueChart />
+          </Grid>
         </Grid>
 
-        <Grid size={{ xs: 12, lg: 4 }}>
-          <RevenueChart />
-        </Grid>
+        {/* Tables */}
+        <Grid container spacing={3}>
+          <Grid size={{ xs: 12, lg: 8 }}>
+            <RecentOrders />
+          </Grid>
 
-        <Grid size={{ xs: 12, lg: 8 }}>
-          <RecentOrders />
+          <Grid size={{ xs: 12, lg: 4 }}>
+            <TopProducts />
+          </Grid>
         </Grid>
-
-        <Grid size={{ xs: 12, lg: 4 }}>
-          <TopProducts />
-        </Grid>
-      </Grid>
-    </Box>
+      </Box>
+    </>
   );
-};
-
-export default DashboardPage;
+}

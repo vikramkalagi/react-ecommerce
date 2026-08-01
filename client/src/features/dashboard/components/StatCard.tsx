@@ -1,70 +1,60 @@
-import { Avatar, CardContent, Stack, Typography } from "@mui/material";
+import Grid from "@mui/material/Grid";
 
-import type { StatCardProps } from "../types/dashboard.types";
-import AppCard from "@/components/ui/AppCard";
+import Inventory2OutlinedIcon from "@mui/icons-material/Inventory2Outlined";
+import CheckCircleOutlineOutlinedIcon from "@mui/icons-material/CheckCircleOutlineOutlined";
+import WarningAmberOutlinedIcon from "@mui/icons-material/WarningAmberOutlined";
+import BlockOutlinedIcon from "@mui/icons-material/BlockOutlined";
 
+import DashboardCard from "./DashboardCard";
 
-const StatCard = ({
-  title,
-  value,
-  subtitle,
-  icon: Icon,
-  color = "primary.main",
-}: StatCardProps) => {
+import type { DashboardSummary } from "../types/dashboard.types";
+
+interface Props {
+  summary: DashboardSummary;
+}
+
+export default function StatCards({ summary }: Props) {
   return (
-    <AppCard
-      elevation={0}
-      sx={{
-        height: "100%",
-        border: 1,
-        borderColor: "divider",
-        transition: (theme) =>
-          theme.transitions.create(["transform", "box-shadow"], {
-            duration: theme.transitions.duration.shorter,
-          }),
+    <Grid container spacing={3}>
+      <Grid size={{ xs: 12, sm: 6, lg: 3 }}>
+        <DashboardCard
+          title="Products"
+          value={summary.totalProducts}
+          subtitle={`${summary.activeProducts} Active Products`}
+          icon={<Inventory2OutlinedIcon />}
+          iconColor="#8E24AA"
+        />
+      </Grid>
 
-        "&:hover": {
-          transform: "translateY(-4px)",
-          boxShadow: 3,
-        },
-      }}
-    >
-      <CardContent>
-        <Stack
-          direction="row"
-          sx={{
-            justifyContent: "space-between",
-            alignItems: "center",
-            mb: 3,
-          }}
-        >
-          <Typography variant="subtitle2" color="text.secondary">
-            {title}
-          </Typography>
+      <Grid size={{ xs: 12, sm: 6, lg: 3 }}>
+        <DashboardCard
+          title="Active Products"
+          value={summary.activeProducts}
+          subtitle="Available Products"
+          icon={<CheckCircleOutlineOutlinedIcon />}
+          iconColor="#2E7D32"
+        />
+      </Grid>
 
-          <Avatar
-            sx={{
-              bgcolor: color,
-              width: 52,
-              height: 52,
-            }}
-          >
-            <Icon />
-          </Avatar>
-        </Stack>
+      <Grid size={{ xs: 12, sm: 6, lg: 3 }}>
+        <DashboardCard
+          title="Low Stock"
+          value={summary.lowStockProducts}
+          subtitle="Needs Attention"
+          icon={<WarningAmberOutlinedIcon />}
+          iconColor="#ED6C02"
+        />
+      </Grid>
 
-        <Typography variant="h4" fontWeight={700} gutterBottom>
-          {value}
-        </Typography>
-
-        {subtitle && (
-          <Typography variant="body2" color="text.secondary">
-            {subtitle}
-          </Typography>
-        )}
-      </CardContent>
-    </AppCard>
+      <Grid size={{ xs: 12, sm: 6, lg: 3 }}>
+        <DashboardCard
+          title="Out of Stock"
+          value={summary.outOfStockProducts}
+          subtitle="Restock Required"
+          icon={<BlockOutlinedIcon />}
+          iconColor="#D32F2F"
+        />
+      </Grid>
+    </Grid>
   );
-};
-
-export default StatCard;
+}

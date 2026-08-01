@@ -24,7 +24,16 @@ const AppCard = ({ children, sx, ...props }: AppCardProps) => {
       }}
       {...props}
     >
-      <CardContent>{children}</CardContent>
+      <CardContent
+        sx={{
+          p: 3,
+          "&:last-child": {
+            pb: 3,
+          },
+        }}
+      >
+        {children}
+      </CardContent>
     </Card>
   );
 };

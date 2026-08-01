@@ -1,34 +1,50 @@
+import {
+  CartesianGrid,
+  Line,
+  LineChart,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from "recharts";
+
+import { Box, Typography } from "@mui/material";
+
 import AppCard from "@/components/ui/AppCard";
-import { Typography } from "@mui/material";
-import { LineChart } from "@mui/x-charts/LineChart";
 
-const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"];
+import { monthlySales } from "../constants/dashboard.constants";
 
-const sales = [1200, 1900, 1500, 2400, 2800, 3200];
-
-const SalesChart = () => {
+export default function SalesChart() {
+  {
+    console.log("monthlySales", monthlySales);
+  }
   return (
-    <AppCard sx={{ height: 380 }}>
-      <Typography variant="h6" fontWeight={600} mb={2}>
-        Sales Overview
+    <AppCard
+      sx={{
+        height: 400,
+      }}
+    >
+      <Typography variant="h6" mb={3}>
+        Monthly Sales
       </Typography>
-      <LineChart
-        height={260}
-        xAxis={[
-          {
-            scaleType: "point",
-            data: months,
-          },
-        ]}
-        series={[
-          {
-            data: sales,
-            label: "Sales",
-          },
-        ]}
-      />
+
+      <Box sx={{ width: "100%", height: 320 }}>
+        <ResponsiveContainer width="100%" height="100%">
+          <LineChart data={monthlySales}>
+            <XAxis dataKey="month" />
+            <YAxis />
+            <Tooltip formatter={(value) => [`₹${value}`, "Sales"]} />
+            <Line
+              type="monotone"
+              dataKey="sales"
+              stroke="#1976d2"
+              strokeWidth={3}
+              dot={{ r: 4 }}
+              activeDot={{ r: 6 }}
+            />
+          </LineChart>
+        </ResponsiveContainer>
+      </Box>
     </AppCard>
   );
-};
-
-export default SalesChart;
+}

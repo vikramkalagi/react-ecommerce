@@ -25,3 +25,11 @@ export interface DashboardResponse {
   recentOrders: RecentOrder[];
   recentActivities: RecentActivity[];
 }
+
+export interface DashboardSummary {
+  totalProducts: number;
+  activeProducts: number;
+  inactiveProducts: number;
+  lowStockProducts: number;
+  outOfStockProducts: number;
+}

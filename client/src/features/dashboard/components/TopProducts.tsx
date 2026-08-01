@@ -1,6 +1,7 @@
-import AppCard from "@/components/ui/AppCard";
 import {
   Avatar,
+  Chip,
+  Divider,
   List,
   ListItem,
   ListItemAvatar,
@@ -8,48 +9,47 @@ import {
   Typography,
 } from "@mui/material";
 
-const products = [
-  {
-    name: "iPhone 16",
-    sales: "245 Sold",
-  },
-  {
-    name: "MacBook Pro",
-    sales: "180 Sold",
-  },
-  {
-    name: "AirPods Pro",
-    sales: "145 Sold",
-  },
-];
+import AppCard from "@/components/ui/AppCard";
 
-const TopProducts = () => {
+import { topProducts } from "../constants/dashboard.constants";
+
+export default function TopProducts() {
   return (
-    <AppCard>
+    <AppCard sx={{ height: "100%" }}>
       <Typography variant="h6" mb={2}>
         Top Products
       </Typography>
 
-      <List>
-        {products.map((product) => (
-          <ListItem key={product.name}>
-            <ListItemAvatar>
-              <Avatar
-                sx={{
-                  width: 42,
-                  height: 42,
-                }}
-              >
-                {product.name[0]}
-              </Avatar>
-            </ListItemAvatar>
+      <List disablePadding>
+        {topProducts.map((product, index) => (
+          <div key={product.id}>
+            <ListItem
+              secondaryAction={
+                <Chip
+                  color="primary"
+                  size="small"
+                  label={`${product.sold} Sold`}
+                />
+              }
+            >
+              <ListItemAvatar>
+                <Avatar>
+                  {index + 1}
+                </Avatar>
+              </ListItemAvatar>
 
-            <ListItemText primary={product.name} secondary={product.sales} />
-          </ListItem>
+              <ListItemText
+                primary={product.name}
+                secondary="Best Seller"
+              />
+            </ListItem>
+
+            {index !== topProducts.length - 1 && (
+              <Divider />
+            )}
+          </div>
         ))}
       </List>
     </AppCard>
   );
-};
-
-export default TopProducts;
+}

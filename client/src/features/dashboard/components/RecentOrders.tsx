@@ -1,83 +1,62 @@
-import AppCard from "@/components/ui/AppCard";
 import {
-  Chip,
   Table,
   TableBody,
   TableCell,
-  TableContainer,
   TableHead,
   TableRow,
   Typography,
 } from "@mui/material";
 
-const orders = [
-  {
-    id: "#1001",
-    customer: "John Doe",
-    total: "₹2,400",
-    status: "Delivered",
-  },
-  {
-    id: "#1002",
-    customer: "Emma Watson",
-    total: "₹1,280",
-    status: "Pending",
-  },
-  {
-    id: "#1003",
-    customer: "Alex Brown",
-    total: "₹980",
-    status: "Cancelled",
-  },
-];
+import AppCard from "@/components/ui/AppCard";
 
-const RecentOrders = () => {
+import { formatCurrency, formatDate } from "@/utils/format";
+
+import OrderStatusChip from "@/features/orders/components/OrderStatusChip";
+
+import { recentOrders } from "../constants/dashboard.constants";
+
+export default function RecentOrders() {
   return (
-    <AppCard>
+    <AppCard sx={{ height: "100%" }}>
       <Typography variant="h6" mb={2}>
         Recent Orders
       </Typography>
 
-      <TableContainer>
-        <Table size="small">
-          <TableHead>
-            <TableRow>
-              <TableCell>ID</TableCell>
-              <TableCell>Customer</TableCell>
-              <TableCell>Total</TableCell>
-              <TableCell>Status</TableCell>
+      <Table size="small">
+        <TableHead>
+          <TableRow>
+            <TableCell>Order</TableCell>
+            <TableCell>Customer</TableCell>
+            <TableCell>Total</TableCell>
+            <TableCell>Status</TableCell>
+            <TableCell>Date</TableCell>
+          </TableRow>
+        </TableHead>
+
+        <TableBody>
+          {recentOrders.map((order) => (
+            <TableRow key={order.id}>
+              <TableCell>{order.id}</TableCell>
+
+              <TableCell>{order.customer}</TableCell>
+
+              <TableCell>
+                {formatCurrency(order.amount)}
+              </TableCell>
+
+              <TableCell>
+                <OrderStatusChip
+                  status={order.status}
+                />
+              </TableCell>
+
+              <TableCell>
+                {formatDate(order.date)}
+              </TableCell>
             </TableRow>
-          </TableHead>
-
-          <TableBody>
-            {orders.map((order) => (
-              <TableRow key={order.id}>
-                <TableCell>{order.id}</TableCell>
-
-                <TableCell>{order.customer}</TableCell>
-
-                <TableCell>{order.total}</TableCell>
-
-                <TableCell>
-                  <Chip
-                    label={order.status}
-                    color={
-                      order.status === "Delivered"
-                        ? "success"
-                        : order.status === "Pending"
-                          ? "warning"
-                          : "error"
-                    }
-                    size="small"
-                  />
-                </TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </TableContainer>
+          ))}
+        </TableBody>
+      </Table>
     </AppCard>
   );
-};
-
-export default RecentOrders;
+}
