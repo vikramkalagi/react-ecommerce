@@ -27,7 +27,7 @@ export default function CustomersPage() {
   const { open, selectedCustomer, openCreate, openEdit, close } =
     useCustomerDialog();
 
-  const { data, isLoading, create, update, remove } = useCustomers({
+  const { data, create, update, remove } = useCustomers({
     page,
     limit: pageSize,
     search,

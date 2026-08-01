@@ -3,10 +3,11 @@ import {
   ThemeProvider,
 } from "@mui/material";
 import {
-  ReactNode,
   useMemo,
   useState,
 } from "react";
+
+import type { ReactNode } from "react";
 
 import { createAppTheme } from "./index";
 import { ColorModeContext } from "./ColorModeContext";

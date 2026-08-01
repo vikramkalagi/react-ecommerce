@@ -15,10 +15,11 @@ import ProductToolbar from "@/features/products/components/ProductToolbar";
 import { useProductDialog } from "@/features/products/hooks/useProductDialog";
 import { useProducts } from "@/features/products/hooks/useProducts";
 
-import { useState } from "react";
 import type { Product } from "@/features/products/types/product.types";
 import { useProductQuery } from "../hooks/useProductQuery";
 import { SortOrder } from "@/shared/enums/sort-order";
+import { useEffect, useState } from "react";
+import { useDebounce } from "@/hooks/useDebounce";
 
 export default function ProductsPage() {
   const toast = useToast();
@@ -28,12 +29,22 @@ export default function ProductsPage() {
 
   const { query, updateQuery } = useProductQuery();
 
+  const [search, setSearch] = useState(query.search ?? "");
+
+  const debouncedSearch = useDebounce(search, 500);
+
   const { data, isLoading, create, update, remove } = useProducts(query);
 
   const products = data?.data ?? [];
   const meta = data?.meta;
   const [deleteProduct, setDeleteProduct] = useState<Product | null>(null);
 
+  useEffect(() => {
+    updateQuery({
+      search: debouncedSearch,
+      page: 1,
+    });
+  }, [debouncedSearch]);
   return (
     <>
       <PageHeader
@@ -43,14 +54,9 @@ export default function ProductsPage() {
 
       <AppCard>
         <ProductToolbar
-          search={query.search ?? ""}
+          search={search}
           status={query.status ?? ""}
-          onSearchChange={(value) =>
-            updateQuery({
-              search: value,
-              page: 1,
-            })
-          }
+          onSearchChange={setSearch}
           onStatusChange={(status) =>
             updateQuery({
               status: status || undefined,

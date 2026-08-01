@@ -13,18 +13,16 @@ import {
   TextField,
 } from "@mui/material";
 
-import { z } from "zod";
-
-import type { Order, OrderStatus } from "../types/order.types";
+import type {
+  Order,
+  UpdateOrderStatusData,
+} from "../types/order.types";
 import {
   updateOrderStatusSchema,
   type UpdateOrderStatusFormData,
 } from "../validation/update-order-status.schema";
 import { ORDER_STATUSES } from "../constants/order-status";
 
-type FormData = {
-  status: OrderStatus;
-};
 
 interface Props {
   open: boolean;
@@ -47,53 +45,62 @@ export default function UpdateStatusDialog({
     register,
     handleSubmit,
     reset,
-    formState: { errors },
-  } = useForm<UpdateOrderStatusFormData>({
+    formState: { errors, isValid },
+  } = useForm<UpdateOrderStatusData>({
     resolver: zodResolver(updateOrderStatusSchema),
+    mode: "onChange",
+    defaultValues: {
+      status: "PENDING",
+    },
   });
 
   useEffect(() => {
+    if (!open) return;
+
     if (order) {
       reset({
         status: order.status,
       });
     }
-  }, [order, reset]);
+  }, [open, order, reset]);
 
   return (
     <Dialog open={open} onClose={onClose} fullWidth maxWidth="xs">
-      <DialogTitle>Update Order Status</DialogTitle>
+      <form onSubmit={handleSubmit(onSubmit)}>
+        <DialogTitle>Update Order Status</DialogTitle>
 
-      <DialogContent sx={{ mt: 2 }}>
-        <TextField
-          select
-          fullWidth
-          label="Status"
-          error={!!errors.status}
-          helperText={errors.status?.message}
-          {...register("status")}
-        >
-          {ORDER_STATUSES.map((status) => (
-            <MenuItem key={status} value={status}>
-              {status}
-            </MenuItem>
-          ))}
-        </TextField>
-      </DialogContent>
+        <DialogContent sx={{ mt: 2 }}>
+          <TextField
+            autoFocus
+            select
+            fullWidth
+            label="Status"
+            error={!!errors.status}
+            helperText={errors.status?.message}
+            {...register("status")}
+          >
+            {ORDER_STATUSES.map((status) => (
+              <MenuItem key={status} value={status}>
+                {status}
+              </MenuItem>
+            ))}
+          </TextField>
+        </DialogContent>
 
-      <DialogActions>
-        <Button onClick={onClose} disabled={loading}>
-          Cancel
-        </Button>
+        <DialogActions>
+          <Button onClick={onClose} disabled={loading}>
+            Cancel
+          </Button>
 
-        <Button
-          variant="contained"
-          disabled={loading}
-          onClick={handleSubmit(onSubmit)}
-        >
-          {loading ? "Updating..." : "Update"}
-        </Button>
-      </DialogActions>
+          <Button
+            type="submit"
+            variant="contained"
+            disabled={loading || !isValid}
+          >
+            {loading ? "Updating..." : "Update"}
+          </Button>
+        </DialogActions>
+      </form>
     </Dialog>
   );
 }

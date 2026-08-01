@@ -56,10 +56,8 @@ export default function DashboardPage() {
       />
 
       <Box display="flex" flexDirection="column" gap={3}>
-        {/* Summary Cards */}
         <StatCards summary={data} />
 
-        {/* Charts */}
         <Grid container spacing={3}>
           <Grid size={{ xs: 12, lg: 8 }}>
             <SalesChart />
@@ -70,7 +68,6 @@ export default function DashboardPage() {
           </Grid>
         </Grid>
 
-        {/* Tables */}
         <Grid container spacing={3}>
           <Grid size={{ xs: 12, lg: 8 }}>
             <RecentOrders />

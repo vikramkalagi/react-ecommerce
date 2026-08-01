@@ -23,7 +23,6 @@ const LoginForm = () => {
   const {
     register,
     handleSubmit,
-    reset,
     formState: { errors, isSubmitting },
   } = useForm<LoginSchema>({
     resolver: zodResolver(loginSchema),
@@ -32,7 +31,7 @@ const LoginForm = () => {
       password: "",
     },
   });
-  const { handleLogin, loading } = useLogin();
+  const { handleLogin } = useLogin();
   const onSubmit = async (data: LoginSchema) => {
     await handleLogin(data);
     //reset();

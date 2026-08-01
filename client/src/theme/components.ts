@@ -24,8 +24,8 @@ export const components = {
   MuiTextField: {
     defaultProps: {
         fullWidth: true,
-        size: "small",
-        variant: "outlined",
+        size: "small" as const,
+        variant: "outlined" as const,
     },
  },
   MuiCard: {

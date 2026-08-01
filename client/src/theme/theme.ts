@@ -64,7 +64,7 @@ const theme = createTheme({
     MuiTextField: {
       defaultProps: {
         fullWidth: true,
-        variant: "outlined",
+        variant: "outlined" as const,
       },
     },
   },

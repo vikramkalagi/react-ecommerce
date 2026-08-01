@@ -41,9 +41,10 @@ export default function CustomerDialog({
     register,
     handleSubmit,
     reset,
-    formState: { errors },
+    formState: { errors, isValid },
   } = useForm<CustomerSchema>({
     resolver: zodResolver(customerSchema),
+    mode: "onChange",
     defaultValues: {
       firstName: "",
       lastName: "",
@@ -55,6 +56,8 @@ export default function CustomerDialog({
   });
 
   useEffect(() => {
+    if (!open) return;
+
     if (customer) {
       reset(customer);
     } else {
@@ -67,7 +70,7 @@ export default function CustomerDialog({
         isActive: true,
       });
     }
-  }, [customer, reset]);
+  }, [open, customer, reset]);
 
   return (
     <Dialog open={open} onClose={onClose} fullWidth maxWidth="sm">
@@ -80,6 +83,7 @@ export default function CustomerDialog({
           <Grid container spacing={2}>
             <Grid size={6}>
               <TextField
+                autoFocus
                 fullWidth
                 label="First Name"
                 {...register("firstName")}
@@ -148,7 +152,7 @@ export default function CustomerDialog({
         <DialogActions>
           <Button onClick={onClose}>Cancel</Button>
 
-          <Button type="submit" variant="contained" disabled={loading}>
+          <Button type="submit" variant="contained" disabled={loading || !isValid}>
             {loading ? "Saving..." : "Save Customer"}
           </Button>
         </DialogActions>

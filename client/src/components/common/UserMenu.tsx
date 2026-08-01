@@ -32,7 +32,7 @@ const UserMenu = () => {
     <>
       <IconButton onClick={handleOpen}>
         <Avatar>
-          {user?.name?.charAt(0).toUpperCase()}
+          {user?.email?.charAt(0).toUpperCase()}
         </Avatar>
       </IconButton>
 

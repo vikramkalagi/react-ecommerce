@@ -38,9 +38,10 @@ export default function ProductDialog({
     register,
     handleSubmit,
     reset,
-    formState: { errors },
+    formState: { errors, isValid },
   } = useForm<ProductSchema>({
     resolver: zodResolver(productSchema),
+    mode: "onChange",
     defaultValues: {
       name: "",
       sku: "",
@@ -51,6 +52,8 @@ export default function ProductDialog({
   });
 
   useEffect(() => {
+    if (!open) return;
+
     if (product) {
       reset(product);
     } else {
@@ -62,11 +65,10 @@ export default function ProductDialog({
         status: "ACTIVE",
       });
     }
-  }, [product, reset]);
+  }, [open, product, reset]);
 
   const handleFormSubmit = (data: ProductSchema) => {
     onSubmit(data);
-    //onClose();
   };
 
   return (
@@ -80,6 +82,7 @@ export default function ProductDialog({
           <Grid container spacing={2}>
             <Grid size={12}>
               <TextField
+                autoFocus
                 fullWidth
                 label="Product Name"
                 {...register("name")}
@@ -143,7 +146,11 @@ export default function ProductDialog({
         <DialogActions>
           <Button onClick={onClose}>Cancel</Button>
 
-          <Button type="submit" variant="contained" disabled={loading}>
+          <Button
+            type="submit"
+            variant="contained"
+            disabled={loading || !isValid}
+          >
             {loading ? "Saving..." : "Save Product"}
           </Button>
         </DialogActions>
