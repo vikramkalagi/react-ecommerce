@@ -13,16 +13,36 @@ const SearchBar = () => {
         px: 2,
         py: 0.5,
         borderRadius: 2,
-        bgcolor: "grey.100",
+
+        bgcolor: "background.paper",
+        border: "1px solid",
+        borderColor: "divider",
+
+        transition: "background-color 0.2s, border-color 0.2s",
+
+        "&:focus-within": {
+          borderColor: "primary.main",
+        },
       }}
     >
-      <SearchIcon color="action" />
+      <SearchIcon
+        sx={{
+          color: "text.secondary",
+        }}
+      />
 
       <InputBase
         placeholder="Search products..."
         sx={{
           ml: 1,
           flex: 1,
+
+          color: "text.primary",
+
+          "& input::placeholder": {
+            color: "text.secondary",
+            opacity: 1,
+          },
         }}
       />
     </Paper>

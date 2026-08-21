@@ -24,7 +24,7 @@ export default function RevenueChart() {
       }}
     >
       <Typography variant="h6" mb={3}>
-        Revenue Distribution
+        Products Distribution
       </Typography>
 
       <Box sx={{ width: "100%", height: 320 }}>

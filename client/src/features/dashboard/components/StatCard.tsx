@@ -1,9 +1,9 @@
 import Grid from "@mui/material/Grid";
 
 import Inventory2OutlinedIcon from "@mui/icons-material/Inventory2Outlined";
-import CheckCircleOutlineOutlinedIcon from "@mui/icons-material/CheckCircleOutlineOutlined";
 import WarningAmberOutlinedIcon from "@mui/icons-material/WarningAmberOutlined";
 import BlockOutlinedIcon from "@mui/icons-material/BlockOutlined";
+import VerifiedUserRoundedIcon from "@mui/icons-material/VerifiedUserRounded";
 
 import DashboardCard from "./DashboardCard";
 
@@ -28,10 +28,10 @@ export default function StatCards({ summary }: Props) {
 
       <Grid size={{ xs: 12, sm: 6, lg: 3 }}>
         <DashboardCard
-          title="Active Products"
-          value={summary.activeProducts}
-          subtitle="Available Products"
-          icon={<CheckCircleOutlineOutlinedIcon />}
+          title="Users"
+          value={1}
+          subtitle="Active Users"
+          icon={<VerifiedUserRoundedIcon />}
           iconColor="#2E7D32"
         />
       </Grid>

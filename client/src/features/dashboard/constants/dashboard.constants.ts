@@ -77,7 +77,7 @@ export const recentOrders: {
 }[] = [
   {
     id: "#1001",
-    customer: "John Doe",
+    customer: "Vikram Kalagi",
     amount: 2450,
     status: "DELIVERED",
     date: "2026-07-28",

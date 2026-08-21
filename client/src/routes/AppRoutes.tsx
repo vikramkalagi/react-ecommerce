@@ -6,6 +6,8 @@ import ProtectedRoute from "./ProtectedRoute";
 import PublicRoute from "./PublicRoute";
 import MainLayout from "@/layouts/MainLayout";
 import LoadingScreen from "@/components/common/LoadingScreen";
+import AboutPage from "@/features/about/page/AboutPage";
+import AnalyticsPage from "@/features/analytics/page/AnalyticsPage";
 
 const LoginPage = lazy(() => import("@/features/auth/pages/LoginPage"));
 const DashboardPage = lazy(() => import("@/features/dashboard/pages/DashboardPage"));
@@ -37,6 +39,8 @@ const AppRoutes = () => {
             <Route path="/orders" element={<OrdersPage />} />
             <Route path="/customers" element={<CustomersPage />} />
             <Route path="/settings" element={<SettingsPage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/analytics" element={<AnalyticsPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Route>
         </Route>

@@ -36,10 +36,7 @@ export default function ProductToolbar({
       spacing={2}
       mb={2}
     >
-      <Stack
-        direction={{ xs: "column", md: "row" }}
-        spacing={2}
-      >
+      <Stack direction={{ xs: "column", md: "row" }} spacing={2}>
         <TextField
           size="small"
           placeholder="Search Product..."
@@ -58,23 +55,21 @@ export default function ProductToolbar({
           select
           size="small"
           value={status}
-          onChange={(e) =>
-            onStatusChange(e.target.value as ProductStatus | "")
-          }
+          onChange={(e) => {
+            const value = e.target.value;
+
+            onStatusChange(value === "ALL" ? "" : (value as ProductStatus));
+          }}
           sx={{ minWidth: 180 }}
         >
-          <MenuItem value="">All Status</MenuItem>
+          <MenuItem value="ALL">All Status</MenuItem>
           <MenuItem value="ACTIVE">Active</MenuItem>
           <MenuItem value="INACTIVE">Inactive</MenuItem>
         </TextField>
       </Stack>
 
       <Box>
-        <Button
-          variant="contained"
-          startIcon={<AddIcon />}
-          onClick={onAdd}
-        >
+        <Button variant="contained" startIcon={<AddIcon />} onClick={onAdd}>
           Add Product
         </Button>
       </Box>

@@ -1,4 +1,4 @@
-export type ProductStatus = "ACTIVE" | "INACTIVE";
+export type ProductStatus = "ACTIVE" | "INACTIVE" | "ALL";
 
 export interface Product {
   id: string;

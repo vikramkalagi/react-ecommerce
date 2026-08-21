@@ -3,7 +3,8 @@ export type OrderStatus =
   | "PROCESSING"
   | "SHIPPED"
   | "DELIVERED"
-  | "CANCELLED";
+  | "CANCELLED"
+    "ALL STATUS";
 
 export interface UpdateOrderStatusData {
   status: OrderStatus;

@@ -6,7 +6,6 @@ import {
   ListItemButton,
   ListItemIcon,
   ListItemText,
-  Toolbar,
   Tooltip,
 } from "@mui/material";
 
@@ -22,7 +21,11 @@ interface SidebarProps {
   collapsedWidth: number;
 }
 
-const Sidebar = ({ open, drawerWidth, collapsedWidth }: SidebarProps) => {
+const Sidebar = ({
+  open,
+  drawerWidth,
+  collapsedWidth,
+}: SidebarProps) => {
   const { logout } = useAuth();
 
   const drawerWidthValue = open ? drawerWidth : collapsedWidth;
@@ -36,11 +39,25 @@ const Sidebar = ({ open, drawerWidth, collapsedWidth }: SidebarProps) => {
 
         "& .MuiDrawer-paper": {
           width: drawerWidthValue,
+
           position: "fixed",
-          top: 64, // Header height
+          top: 64,
+          left: 0,
+
           height: "calc(100% - 64px)",
+
           boxSizing: "border-box",
+
           overflowX: "hidden",
+
+          // Remove default visual appearance
+          border: 0,
+          borderRadius: 0,
+          boxShadow: "none",
+
+          // Keep drawer connected to the page
+          backgroundColor: "background.paper",
+
           transition: (theme) =>
             theme.transitions.create("width", {
               duration: theme.transitions.duration.standard,
@@ -48,8 +65,6 @@ const Sidebar = ({ open, drawerWidth, collapsedWidth }: SidebarProps) => {
         },
       }}
     >
-      <Toolbar />
-
       <Box
         sx={{
           display: "flex",
@@ -57,7 +72,15 @@ const Sidebar = ({ open, drawerWidth, collapsedWidth }: SidebarProps) => {
           height: "100%",
         }}
       >
-        <List sx={{ flexGrow: 1 }}>
+        {/* Navigation */}
+        <List
+          disablePadding
+          sx={{
+            flexGrow: 1,
+            pt: 1.5,
+            px: 1,
+          }}
+        >
           {navigationItems.map((item) => {
             const Icon = item.icon;
 
@@ -72,16 +95,43 @@ const Sidebar = ({ open, drawerWidth, collapsedWidth }: SidebarProps) => {
                   component={NavLink}
                   to={item.path}
                   sx={{
-                    mx: 1,
+                    minHeight: 44,
+
                     mb: 0.5,
+
+                    px: open ? 1.5 : 0,
+
                     borderRadius: 2,
 
+                    justifyContent: open
+                      ? "initial"
+                      : "center",
+
+                    color: "text.primary",
+
+                    transition: (theme) =>
+                      theme.transitions.create(
+                        ["background-color", "color"],
+                        {
+                          duration:
+                            theme.transitions.duration.shortest,
+                        },
+                      ),
+
+                    "&:hover": {
+                      backgroundColor: "action.hover",
+                    },
+
                     "&.active": {
-                      bgcolor: "primary.main",
-                      color: "common.white",
+                      backgroundColor: "primary.main",
+                      color: "primary.contrastText",
 
                       "& .MuiListItemIcon-root": {
-                        color: "common.white",
+                        color: "inherit",
+                      },
+
+                      "&:hover": {
+                        backgroundColor: "primary.dark",
                       },
                     },
                   }}
@@ -89,44 +139,93 @@ const Sidebar = ({ open, drawerWidth, collapsedWidth }: SidebarProps) => {
                   <ListItemIcon
                     sx={{
                       minWidth: open ? 40 : 0,
+
                       justifyContent: "center",
+
+                      color: item.color,
+
+                      transition: (theme) =>
+                        theme.transitions.create("color", {
+                          duration:
+                            theme.transitions.duration.shortest,
+                        }),
                     }}
                   >
-                    <Icon />
+                    <Icon fontSize="small" />
                   </ListItemIcon>
 
-                  {open && <ListItemText primary={item.title} />}
+                  {open && (
+                    <ListItemText
+                      primary={item.title}
+                      slotProps={{
+                        primary: {
+                          fontSize: "0.9rem",
+                          fontWeight: 500,
+                        },
+                      }}
+                    />
+                  )}
                 </ListItemButton>
               </Tooltip>
             );
           })}
         </List>
 
-        <Divider />
+        {/* Logout */}
+        <Box sx={{ px: 1, pb: 1 }}>
+          <Divider sx={{ mb: 1 }} />
 
-        <Box
-          sx={{
-            p: 1,
-            mt: "auto",
-          }}
-        >
-          <Tooltip title={!open ? "Logout" : ""} placement="right" arrow>
+          <Tooltip
+            title={!open ? "Logout" : ""}
+            placement="right"
+            arrow
+          >
             <ListItemButton
               onClick={logout}
               sx={{
+                minHeight: 44,
+
+                px: open ? 1.5 : 0,
+
                 borderRadius: 2,
+
+                justifyContent: open
+                  ? "initial"
+                  : "center",
+
+                color: "text.primary",
+
+                "&:hover": {
+                  backgroundColor: "error.lighter",
+                  color: "error.main",
+
+                  "& .MuiListItemIcon-root": {
+                    color: "error.main",
+                  },
+                },
               }}
             >
               <ListItemIcon
                 sx={{
                   minWidth: open ? 40 : 0,
                   justifyContent: "center",
+                  color: "error.main",
                 }}
               >
-                <LogoutIcon />
+                <LogoutIcon fontSize="small" />
               </ListItemIcon>
 
-              {open && <ListItemText primary="Logout" />}
+              {open && (
+                <ListItemText
+                  primary="Logout"
+                  slotProps={{
+                    primary: {
+                      fontSize: "0.9rem",
+                      fontWeight: 500,
+                    },
+                  }}
+                />
+              )}
             </ListItemButton>
           </Tooltip>
         </Box>
