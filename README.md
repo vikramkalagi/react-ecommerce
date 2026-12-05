@@ -91,6 +91,10 @@ The project focuses on clean code, maintainability, separation of concerns, and 
 
 The application follows a feature-based frontend architecture and modular backend architecture.
 
+## System Architecture
+
+![ShopEase Architecture](./docs/architecture.png)
+
 ### Frontend Architecture
 
 ```text
