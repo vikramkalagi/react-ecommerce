@@ -224,7 +224,7 @@ http://localhost:3000/api/docs
 ### 1. Clone the Repository
 
 ```bash
-git clone git clone https://github.com/vikramkalagi/react-ecommerce.git
+git clone https://github.com/vikramkalagi/react-ecommerce.git
 cd react-ecommerce
 ```
 
@@ -348,6 +348,23 @@ Potential improvements for future iterations:
 - Refresh token authentication
 - Google OAuth
 - Cloud monitoring and logging
+
+## 📸 Application Screenshots
+
+### Dashboard
+![Dashboard](./screenshots/dashboard.png)
+
+### Product Management
+![Products](./screenshots/products.png)
+
+### Analytics Management
+![Customers](./screenshots/analytics.png)
+
+### Order Management
+![Orders](./screenshots/orders.png)
+
+### Authentication
+![Login](./screenshots/login.png)
 
 ## License
 
