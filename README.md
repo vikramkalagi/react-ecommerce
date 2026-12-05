@@ -1,369 +1,275 @@
-# React E-Commerce Platform
+# ShopEase – Full Stack E-Commerce Platform
 
-A production-ready, full-stack e-commerce application built with modern web technologies. This project is designed to demonstrate real-world architecture, scalable code organization, authentication, state management, and cloud-ready deployment practices.
+A full-stack e-commerce management application built with modern web technologies, featuring a React frontend, NestJS backend, and PostgreSQL database.
 
-The goal is not just to build an online shopping application, but to follow professional software engineering practices similar to those used in enterprise applications.
+ShopEase demonstrates real-world full-stack development practices, including modular architecture, JWT authentication, role-based authorization, API integration, database management, reusable components, and scalable application design.
 
----
+The project focuses on clean code, maintainability, separation of concerns, and practical implementation of enterprise-style application features.
 
-# Tech Stack
+## Tech Stack
 
-## Frontend
+### Frontend
+- **React 19** – Component-based UI development
+- **TypeScript** – Type safety
+- **Vite** – Development and build tooling
+- **Material UI (MUI)** – UI components and theming
+- **React Router** – Client-side routing
+- **Redux Toolkit** – Global state management
+- **TanStack React Query** – Server-state management and data fetching
+- **Axios** – HTTP client and API integration
+- **React Hook Form** – Form management
+- **Zod** – Schema validation
+- **Recharts** – Data visualization
 
-* React 19
-* TypeScript
-* Vite
-* Material UI (MUI)
-* React Router
-* Redux Toolkit
-* React Hook Form
-* Axios
+### Backend
+- **NestJS 11** – Modular Node.js backend framework
+- **TypeScript** – Type-safe backend development
+- **PostgreSQL** – Relational database
+- **Prisma ORM 7** – Database access and migrations
+- **JWT** – Authentication
+- **Passport.js** – Authentication strategy
+- **bcrypt** – Password hashing
+- **Swagger** – API documentation
 
-## Backend (Coming Soon)
+### Development Tools
+- Git & GitHub
+- ESLint
+- Prettier
+- Postman
+- Prisma Studio
 
-* NestJS
-* PostgreSQL
-* Prisma ORM
-* JWT Authentication
-* Refresh Tokens
-* Google OAuth
+## Features
 
-## DevOps
+### Authentication & Authorization
+- User registration
+- Email and password login
+- Password hashing using bcrypt
+- JWT-based authentication
+- Protected routes and API endpoints
+- Bearer token authentication
+- Current authenticated user endpoint
+- Role-based authorization
+- Active account validation
 
-* Git & GitHub
-* ESLint
-* Prettier
-* Husky
-* Docker (Planned)
-* GitHub Actions (Planned)
+### Dashboard
+- Dashboard overview
+- Summary information and metrics
+- Data visualization
+- Responsive dashboard layout
 
----
+### Product Management
+- Product listing
+- Product creation
+- Product editing
+- Product deletion
+- Search functionality
+- Server-side pagination
+- Sorting
 
-# Project Structure
+### Customer Management
+- Customer listing
+- Customer CRUD operations
+- Search and pagination
 
-```
-react-ecommerce/
+### Order Management
+- Order listing
+- Order details and management
+- Search and pagination
 
-├── client/
-│   ├── src/
-│   │   ├── assets/
-│   │   ├── components/
-│   │   │   ├── common/
-│   │   │   ├── layout/
-│   │   │   └── ui/
-│   │   ├── features/
-│   │   │   ├── auth/
-│   │   │   ├── products/
-│   │   │   ├── cart/
-│   │   │   ├── wishlist/
-│   │   │   ├── orders/
-│   │   │   └── profile/
-│   │   ├── hooks/
-│   │   ├── layouts/
-│   │   ├── pages/
-│   │   ├── routes/
-│   │   ├── services/
-│   │   ├── store/
-│   │   ├── theme/
-│   │   ├── types/
-│   │   ├── utils/
-│   │   ├── App.tsx
-│   │   └── main.tsx
-│   └── package.json
-│
-├── server/
-│   └── (NestJS Backend - Coming Soon)
-│
-├── docs/
-│
-└── README.md
-```
+### UI & User Experience
+- Responsive application layout
+- Light and dark theme support
+- Reusable UI components
+- Reusable dialogs
+- Loading skeletons
+- Toast notifications
+- Form validation
+- Centralized API integration
+- Consistent application theming
 
----
+## Architecture
 
-# Features
+The application follows a feature-based frontend architecture and modular backend architecture.
 
-## Authentication
+### Frontend Architecture
 
-* Email & Password Login
-* User Registration
-* JWT Authentication
-* Refresh Tokens
-* Google Sign-In
-* Guest Login
-* Forgot Password
-* Remember Me
-
----
-
-## Products
-
-* Product Listing
-* Product Details
-* Categories
-* Search
-* Filtering
-* Sorting
-* Pagination
-
----
-
-## Shopping
-
-* Shopping Cart
-* Wishlist
-* Quantity Management
-* Checkout
-* Order Summary
-
----
-
-## User
-
-* Profile Management
-* Address Management
-* Order History
-* Saved Payment Methods
-
----
-
-## Admin (Future)
-
-* Dashboard
-* Product Management
-* Inventory
-* Orders
-* Users
-* Analytics
-
----
-
-# Frontend Architecture
-
-The frontend follows a **feature-based architecture**.
-
-Each feature owns its components, services, hooks, types, and Redux slice.
-
-Example:
-
-```
-features/
-
-auth/
-    components/
-    hooks/
-    services/
-    types/
-    authSlice.ts
-
-products/
-    components/
-    hooks/
-    services/
-    types/
-    productSlice.ts
+```text
+client/
+└── src/
+    ├── assets/
+    ├── components/
+    │   ├── common/
+    │   ├── layout/
+    │   └── ui/
+    ├── features/
+    │   ├── auth/
+    │   ├── products/
+    │   ├── customers/
+    │   ├── orders/
+    │   └── dashboard/
+    ├── hooks/
+    ├── layouts/
+    ├── pages/
+    ├── routes/
+    ├── services/
+    ├── store/
+    ├── theme/
+    ├── types/
+    ├── utils/
+    ├── App.tsx
+    └── main.tsx
 ```
 
-This structure improves scalability and keeps related code together.
+Each feature is organized around its own components, hooks, services, and types wherever applicable.
 
----
+This approach improves:
+- Code reusability
+- Separation of concerns
+- Maintainability
+- Feature scalability
+- Ease of testing
 
-# Backend Architecture (Planned)
+### Backend Architecture
 
-```
+The backend follows NestJS modular architecture.
+
+```text
 server/
-
-src/
-
-modules/
-
-auth/
-
-user/
-
-product/
-
-cart/
-
-wishlist/
-
-order/
-
-payment/
-
-common/
-
-config/
-
-database/
-
-prisma/
+└── src/
+    ├── auth/
+    │   ├── dto/
+    │   ├── strategies/
+    │   ├── auth.controller.ts
+    │   ├── auth.service.ts
+    │   └── auth.module.ts
+    ├── prisma/
+    ├── common/
+    │   ├── decorators/
+    │   ├── guards/
+    │   └── interfaces/
+    ├── app.module.ts
+    └── main.ts
 ```
 
-The backend will follow NestJS modular architecture and expose REST APIs for the frontend.
+Business functionality is separated into modules, with controllers responsible for HTTP requests and services handling application logic.
 
----
+### Authentication Flow
 
-# Development Workflow
-
-For every new feature:
-
-1. Understand the requirement.
-2. Design the UI.
-3. Design the component hierarchy.
-4. Implement the feature.
-5. Refactor for reusability.
-6. Add tests (future).
-7. Commit using meaningful Git messages.
-
----
-
-# Git Branch Strategy
-
-```
-main
-
-feature/project-setup
-
-feature/auth
-
-feature/products
-
-feature/cart
-
-feature/orders
+```text
+React Login Form
+       |
+       v
+Axios API Request
+       |
+       v
+NestJS Auth Controller
+       |
+       v
+Auth Service
+       |
+       v
+Prisma ORM
+       |
+       v
+PostgreSQL
+       |
+       v
+bcrypt Password Verification
+       |
+       v
+JWT Access Token Generation
+       |
+       v
+Authenticated API Requests
 ```
 
-Every feature is developed in its own branch and merged into `main` through pull requests.
+The backend validates user credentials, verifies hashed passwords, and generates JWT access tokens.
 
----
+Protected endpoints use Passport JWT authentication and authorization guards.
 
-# Commit Message Convention
+## Database
 
+PostgreSQL is used as the primary relational database, with Prisma ORM handling database access and schema management.
+
+Prisma provides:
+- Type-safe database queries
+- Schema-based data modeling
+- Database migrations
+- Relational data access
+- Prisma Studio for database inspection
+
+## API Documentation
+
+Swagger is integrated into the NestJS backend for API documentation and endpoint testing.
+
+Once the backend is running, access:
+
+```text
+http://localhost:3000/api/docs
 ```
-feat: add login page
 
-fix: resolve authentication bug
+## Getting Started
 
-refactor: simplify product card component
+### Prerequisites
 
-style: improve dashboard layout
+- Node.js
+- npm
+- PostgreSQL
+- Git
 
-docs: update README
-
-test: add auth service tests
-
-chore: configure eslint
-```
-
----
-
-# Roadmap
-
-## Phase 1
-
-* Project Setup
-* Routing
-* Material UI
-* Login UI
-* Registration UI
-
----
-
-## Phase 2
-
-* Authentication
-* JWT
-* Protected Routes
-* User Session
-
----
-
-## Phase 3
-
-* Product Catalog
-* Categories
-* Search
-* Filters
-
----
-
-## Phase 4
-
-* Cart
-* Wishlist
-* Checkout
-
----
-
-## Phase 5
-
-* Backend Integration
-* PostgreSQL
-* Prisma
-* NestJS APIs
-
----
-
-## Phase 6
-
-* Payment Integration
-* Order Tracking
-* User Dashboard
-
----
-
-## Phase 7
-
-* Admin Dashboard
-* Product Management
-* Analytics
-
----
-
-## Phase 8
-
-* Docker
-* CI/CD
-* AWS Deployment
-* Monitoring
-
----
-
-# Learning Goals
-
-This project is intended to demonstrate proficiency in:
-
-* Modern React Development
-* TypeScript
-* State Management
-* Routing
-* Authentication
-* API Integration
-* Component Design
-* Clean Architecture
-* Backend Development with NestJS
-* Database Design
-* Production Best Practices
-
----
-
-# Getting Started
-
-## Clone the Repository
+### 1. Clone the Repository
 
 ```bash
 git clone <repository-url>
+cd react-ecommerce
 ```
 
-## Install Frontend Dependencies
+### 2. Setup Backend
+
+```bash
+cd server
+npm install
+```
+
+Configure the backend `.env` file:
+
+```env
+DATABASE_URL=your_postgresql_connection_string
+
+JWT_SECRET=your_jwt_secret
+JWT_EXPIRES_IN=your_token_expiry
+```
+
+Generate the Prisma client and apply the project's database migrations using the configured Prisma setup.
+
+Start the backend:
+
+```bash
+npm run start:dev
+```
+
+The backend API runs at:
+
+```text
+http://localhost:3000/api
+```
+
+### 3. Setup Frontend
+
+Open another terminal:
 
 ```bash
 cd client
 npm install
 ```
 
-## Start Development Server
+Configure the frontend `.env` file:
+
+```env
+VITE_API_BASE_URL=http://localhost:3000/api
+```
+
+Start the frontend:
 
 ```bash
 npm run dev
@@ -371,12 +277,74 @@ npm run dev
 
 The application will be available at:
 
-```
+```text
 http://localhost:5173
 ```
 
----
+## Development Practices
 
-# License
+The project follows practical software engineering practices:
 
-This project is created for learning, portfolio development, and demonstration purposes.
+- Feature-based frontend organization
+- Modular backend architecture
+- TypeScript across frontend and backend
+- Separation of business logic and presentation
+- Reusable components and custom hooks
+- Centralized API communication
+- Form validation
+- Server-side pagination and filtering
+- Environment-based configuration
+- Consistent error handling
+- Git-based version control
+
+## Git Commit Convention
+
+```text
+feat: add product management
+
+fix: resolve authentication issue
+
+refactor: improve API service structure
+
+style: update dashboard layout
+
+docs: update README
+
+test: add authentication tests
+
+chore: update dependencies
+```
+
+## Learning & Engineering Outcomes
+
+This project demonstrates practical experience in:
+
+- Advanced React development
+- TypeScript application development
+- Redux Toolkit and server-state management
+- REST API integration
+- NestJS backend development
+- JWT authentication and authorization
+- PostgreSQL database design
+- Prisma ORM and migrations
+- Modular and feature-based architecture
+- Reusable component development
+- Dashboard development and data visualization
+- Full-stack application development
+
+## Future Enhancements
+
+Potential improvements for future iterations:
+
+- Automated unit and integration testing
+- End-to-end testing
+- Docker-based development and deployment
+- GitHub Actions CI/CD pipelines
+- Payment gateway integration
+- Refresh token authentication
+- Google OAuth
+- Cloud monitoring and logging
+
+## License
+
+This project is developed for learning, portfolio development, and demonstration of full-stack software engineering practices.
