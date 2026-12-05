@@ -220,7 +220,7 @@ http://localhost:3000/api/docs
 ### 1. Clone the Repository
 
 ```bash
-git clone <repository-url>
+git clone git clone https://github.com/vikramkalagi/react-ecommerce.git
 cd react-ecommerce
 ```
 
