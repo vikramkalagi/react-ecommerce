@@ -1,5 +1,7 @@
 # ShopEase – Full Stack E-Commerce Platform
 
+### Full Stack E-Commerce Management Platform
+
 A full-stack e-commerce management application built with modern web technologies, featuring a React frontend, NestJS backend, and PostgreSQL database.
 
 ShopEase demonstrates real-world full-stack development practices, including modular architecture, JWT authentication, role-based authorization, API integration, database management, reusable components, and scalable application design.
